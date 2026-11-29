@@ -1,18 +1,34 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RCHost from '../components/RCHost.astro';
+import StoryCover from '../components/StoryCover.astro';
+import LiteYouTube from '../components/LiteYouTube.astro';
+import SignupBlock from '../components/SignupBlock.astro';
+import BookingBand from '../components/BookingBand.astro';
 import { site, bookingCta } from '../config/site';
-import { LANGUAGE_LABELS } from '../config/vocab';
+import { getStories, ageLabel, isFreeStory } from '../lib/stories';
+import { getVideos } from '../lib/videos';
 
-// Phase 1: the hero plus a catalogue list read from the content files, which
-// proves the schema works. The full 9-section home page is Phase 2.
-const stories = (await getCollection('stories', ({ data }) => data.published)).sort((a, b) =>
-  a.data.title.localeCompare(b.data.title),
-);
+const stories = await getStories();
+const featured = stories.find((s) => s.data.featured) ?? stories[0];
+
+// 4. Storytelling in action: a live demo once it exists, otherwise a Letter of the Day clip.
+const demo = (await getVideos('live-demo'))[0] ?? (await getVideos('letter-of-the-day'))[0];
+
+// 5. Many ways into a story: only formats that actually exist.
+const hasListening =
+  stories.some((s) => s.data.formats.some((f) => f === 'audio' || f === 'read-along')) ||
+  (await getVideos('read-along')).length > 0;
+const ways = [
+  { title: 'Books', text: 'Picture books and chapter stories for ages 0–12, in seven languages.', href: '/stories', show: stories.length > 0 },
+  { title: 'Read-alongs & audio', text: 'Stories told aloud, with music and words to follow.', href: '/studios', show: hasListening },
+  { title: 'R.C & the Studios', text: 'Letter of the Day with R.C, and more from the studio.', href: '/studios', show: true },
+  { title: 'Live', text: 'Storytelling in the room: rhythm, call-and-response and a story children help tell.', href: '/live', show: true },
+].filter((w) => w.show);
 ---
-<BaseLayout>
-  <section class="container-si grid items-center gap-10 py-16 sm:py-24 md:grid-cols-[1.2fr_1fr]">
+<BaseLayout description={`${site.tagline} Stories for ages 0–12 in seven languages, and Stories Ink Live for schools, celebrations and communities.`}>
+  {/* 1. Hero (R.C-led)  */}
+  <section class="container-si grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[1.2fr_1fr]">
     <div>
       <h1 class="text-4xl leading-tight sm:text-6xl">Come. There's a story to tell.</h1>
       <p class="mt-5 max-w-xl text-lg text-ink-soft">{site.tagline}</p>
@@ -21,30 +37,114 @@ const stories = (await getCollection('stories', ({ data }) => data.published)).s
         <a href={bookingCta.href} class="btn-secondary">{bookingCta.label}</a>
       </div>
     </div>
-    <RCHost pose="welcoming" size="lg" layout="stack" />
+    <div class="justify-self-center md:justify-self-end">
+      <RCHost pose="welcoming" size="lg" />
+    </div>
   </section>
 
-  <section class="bg-calabash py-16">
-    <div class="container-si">
-      <h2 class="text-3xl">A house built around the telling.</h2>
-      <p class="mt-4 max-w-2xl font-serif text-xl italic text-ink-soft">{site.promise}</p>
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {stories.map(({ id, data }) => (
-          <li class="rounded-soft bg-paper p-5">
-            <p class="text-xs font-semibold uppercase tracking-wider text-palm">Ages {data.ageBand.replace('-', '–')}</p>
-            <h3 class="mt-1 text-xl">{data.title}</h3>
-            <p class="mt-2 text-sm text-ink-soft">
-              {data.editions.map((e) => LANGUAGE_LABELS[e.language].name).join(' · ')}
+  {/* 2. What is Stories Ink  */}
+  <section class="border-y border-calabash py-16 sm:py-20">
+    <div class="container-si max-w-3xl">
+      <h2 class="text-3xl sm:text-4xl">A house built around the telling.</h2>
+      <p class="mt-5 text-lg text-ink-soft">
+        Stories Ink is a family-built, participatory storytelling house. Our stories are written to be read aloud,
+        heard, sung back and lived together, because a story is better when children are part of it.
+      </p>
+      <p class="mt-6 font-serif text-2xl italic leading-snug text-laterite-dark">{site.promise}</p>
+      <p class="mt-6 text-sm font-semibold uppercase tracking-widest text-palm">{site.pillars.join(' · ')}</p>
+    </div>
+  </section>
+
+  {/* 3. Featured story  */}
+  {featured && (
+    <section class="bg-calabash py-16 sm:py-20">
+      <div class="container-si grid items-center gap-10 md:grid-cols-[minmax(0,340px)_1fr]">
+        <a href={`/stories/${featured.id}`} class="mx-auto block w-full max-w-xs md:max-w-none" tabindex="-1" aria-hidden="true">
+          <StoryCover story={featured} size="hero" />
+        </a>
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider text-palm">
+            {isFreeStory(featured) ? 'A free story to start with' : 'Featured story'} · {ageLabel(featured.data.ageBand)}
+          </p>
+          <h2 class="mt-2 text-3xl sm:text-4xl">{featured.data.title}</h2>
+          {featured.data.synopsis && <p class="mt-4 max-w-xl text-lg text-ink-soft">{featured.data.synopsis}</p>}
+          {featured.data.participation && (
+            <p class="bubble mt-6 inline-block text-lg">
+              “{featured.data.participation.call}”
+              {featured.data.participation.response && <span class="text-laterite-dark"> “{featured.data.participation.response}”</span>}
             </p>
-            {data.participation && (
-              <p class="bubble mt-4 text-base">
-                “{data.participation.call}” {data.participation.response && <span class="text-laterite-dark">“{data.participation.response}”</span>}
-              </p>
-            )}
-            <a href={`/stories/${id}`} class="mt-4 inline-block text-sm font-semibold text-laterite-dark underline underline-offset-4">Story page</a>
+          )}
+          {featured.data.rcPick && <RCHost pose="pointing" size="sm" message={featured.data.rcPick} class="mt-6" />}
+          <div class="mt-8">
+            <a href={`/stories/${featured.id}`} class="btn-primary">
+              {isFreeStory(featured) ? 'Get the free story' : 'See the story'}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* 4. Storytelling in action (hidden until a real video exists)  */}
+  {demo && (
+    <section class="py-16 sm:py-20">
+      <div class="container-si grid items-center gap-10 md:grid-cols-[1fr_1.4fr]">
+        <div>
+          <h2 class="text-3xl sm:text-4xl">Storytelling in action.</h2>
+          <p class="mt-4 text-lg text-ink-soft">See how a story moves when children are invited in.</p>
+        </div>
+        <LiteYouTube id={demo.data.youtubeId} title={demo.data.title} />
+      </div>
+    </section>
+  )}
+
+  {/* 5. Many ways into a story  */}
+  <section class="py-16 sm:py-20">
+    <div class="container-si">
+      <h2 class="text-3xl sm:text-4xl">Many ways into a story.</h2>
+      <ul class:list={['mt-10 grid gap-4 sm:grid-cols-2', ways.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
+        {ways.map((w) => (
+          <li class="relative flex flex-col rounded-soft border border-calabash bg-paper p-6 hover:border-laterite">
+            <h3 class="text-xl"><a href={w.href} class="after:absolute after:inset-0">{w.title}</a></h3>
+            <p class="mt-2 text-ink-soft">{w.text}</p>
           </li>
         ))}
       </ul>
     </div>
   </section>
+
+  {/* 6. Meet R.C  */}
+  <section class="bg-ink py-16 text-paper sm:py-20">
+    <div class="container-si grid items-center gap-10 md:grid-cols-[auto_1fr]">
+      <RCHost pose="laughing" size="lg" />
+      <div class="max-w-xl">
+        <p class="text-sm font-semibold uppercase tracking-wider text-rc-yellow">Meet R.C</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl">The face of Stories Ink.</h2>
+        <p class="mt-4 text-lg text-paper/85">
+          Warm, curious, a little opinionated and gently comic, R.C is the friendly presence you'll find across
+          Stories Ink: in the studio, at live storytelling, and pointing you to a good book. He hosts
+          <em>Letter of the Day with R.C</em>, in his ankara shirt.
+        </p>
+        <a href="/studios" class="btn mt-8 bg-rc-yellow text-ink hover:bg-paper">Watch with R.C</a>
+      </div>
+    </div>
+  </section>
+
+  {/* 7. Our Story teaser  */}
+  <section class="py-16 sm:py-20">
+    <div class="container-si max-w-3xl">
+      <h2 class="text-3xl sm:text-4xl">Made by a family. Made to be shared.</h2>
+      <p class="mt-5 text-lg text-ink-soft">
+        Stories Ink is a family-built storytelling house, founded by {site.founder}, for families, schools and
+        communities who want stories children carry with them.
+      </p>
+      <a href="/our-story" class="mt-6 inline-block font-semibold text-laterite-dark underline underline-offset-4">Read our story</a>
+    </div>
+  </section>
+
+  {/* 8. Email + WhatsApp  */}
+  <SignupBlock />
+
+  {/* 9. Final booking CTA  */}
+  <BookingBand />
 </BaseLayout>

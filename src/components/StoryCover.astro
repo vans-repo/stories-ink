@@ -1,0 +1,40 @@
+---
+/** The book's own cover art, or a typographic placeholder in the age band's colour. */
+import { Picture } from 'astro:assets';
+import { bandCover, type Story } from '../lib/stories';
+interface Props {
+  story: Story;
+  size?: 'card' | 'hero';
+  eager?: boolean;
+}
+const { story, size = 'card', eager = false } = Astro.props;
+const { data } = story;
+const widths = size === 'hero' ? [320, 480, 640] : [240, 360, 480];
+const sizes = size === 'hero' ? '(min-width: 768px) 360px, 80vw' : '(min-width: 1024px) 300px, 45vw';
+---
+<div class="aspect-[4/5] overflow-hidden rounded-soft shadow-[0_10px_30px_-12px_rgb(28_28_30/0.35)]">
+  {
+    data.cover ? (
+      <Picture
+        src={data.cover}
+        alt={data.coverAlt ?? `Cover of ${data.title}`}
+        widths={widths}
+        sizes={sizes}
+        formats={['avif', 'webp']}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        pictureAttributes={{ class: "size-full" }}
+        class="size-full object-cover"
+      />
+    ) : (
+      <div
+        class:list={['flex size-full flex-col justify-between', size === 'hero' ? 'p-5' : 'p-3 sm:p-5', bandCover[data.ageBand]]}
+        role="img"
+        aria-label={`${data.title} (cover coming soon)`}
+      >
+        <span class="text-xs font-semibold uppercase tracking-widest opacity-80">Stories Ink</span>
+        <span class:list={['font-serif font-semibold leading-tight', size === 'hero' ? 'text-3xl' : 'text-lg sm:text-2xl']}>{data.title}</span>
+      </div>
+    )
+  }
+</div>

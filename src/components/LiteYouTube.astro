@@ -1,0 +1,45 @@
+---
+/**
+ * Thumbnail first; the YouTube player only loads on tap (saves mobile data).
+ * Uses youtube-nocookie.com. Clicks are tagged for outbound tracking (Phase 3).
+ */
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+<div class="relative aspect-video overflow-hidden rounded-soft bg-ink" data-lite-yt={id} data-title={title}>
+  <img
+    src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+    alt=""
+    loading="lazy"
+    decoding="async"
+    width="480"
+    height="360"
+    class="size-full object-cover opacity-90"
+  />
+  <button
+    type="button"
+    class="absolute inset-0 grid place-items-center"
+    aria-label={`Play video: ${title}`}
+    data-track="youtube"
+  >
+    <span class="grid size-16 place-items-center rounded-full bg-paper/95 shadow-lg">
+      <svg viewBox="0 0 24 24" class="ml-1 size-7 fill-laterite-dark" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+    </span>
+  </button>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lite-yt]').forEach((el) => {
+    el.querySelector('button')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${el.dataset.liteYt}?autoplay=1&rel=0`;
+      iframe.title = el.dataset.title ?? 'Video';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'absolute inset-0 size-full';
+      el.replaceChildren(iframe);
+    }, { once: true });
+  });
+</script>

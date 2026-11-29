@@ -1,0 +1,38 @@
+---
+import StoryCover from './StoryCover.astro';
+import { ageLabel, isFreeStory, languageOf, storyLanguages, type Story } from '../lib/stories';
+interface Props {
+  story: Story;
+}
+const { story } = Astro.props;
+const { data } = story;
+const langs = storyLanguages(story);
+const free = isFreeStory(story);
+const formatLabels: Record<string, string> = { ebook: 'E-book', print: 'Print', audio: 'Audio', 'read-along': 'Read-along' };
+---
+<article
+  class="group relative flex flex-col gap-4"
+  data-story-card
+  data-age={data.ageBand}
+  data-langs={langs.join(' ')}
+  data-topics={data.topics.join(' ')}
+  data-access={free ? 'free' : 'paid'}
+>
+  <StoryCover story={story} />
+  <div class="flex flex-1 flex-col gap-2">
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-wider text-palm">
+      <span>{ageLabel(data.ageBand)}</span>
+      {free && <span class="rounded-full bg-rc-yellow px-2 py-0.5 text-ink">Free</span>}
+      {data.season === 'christmas' && <span class="text-laterite-dark">Christmas</span>}
+    </p>
+    <h3 class="text-lg leading-snug sm:text-xl">
+      <a href={`/stories/${story.id}`} class="after:absolute after:inset-0 group-hover:text-laterite-dark">{data.title}</a>
+    </h3>
+    {data.formats.length > 0 && (
+      <p class="text-sm text-ink-soft">{data.formats.map((f) => formatLabels[f]).join(' · ')}</p>
+    )}
+    <p class="text-sm text-ink-soft">
+      {langs.length === 1 ? languageOf(langs[0]).name : `${langs.length} languages`}
+    </p>
+  </div>
+</article>

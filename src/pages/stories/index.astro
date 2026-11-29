@@ -1,8 +1,132 @@
 ---
-// Phase 1 placeholder. Built out in a later phase (see the roadmap).
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageIntro from '../../components/PageIntro.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import RCHost from '../../components/RCHost.astro';
+import { getStories, isFreeStory, storyLanguages } from '../../lib/stories';
+import { AGE_BANDS, LANGUAGES, LANGUAGE_LABELS, TOPICS, TOPIC_LABELS } from '../../config/vocab';
+
+const stories = await getStories();
+
+// Only offer filter options the catalogue actually has.
+const ages = AGE_BANDS.filter((a) => stories.some((s) => s.data.ageBand === a));
+const langs = LANGUAGES.filter((l) => stories.some((s) => storyLanguages(s).includes(l)));
+const topics = TOPICS.filter((t) => stories.some((s) => s.data.topics.includes(t)));
+const hasFree = stories.some(isFreeStory);
+const hasPaid = stories.some((s) => !isFreeStory(s));
+
+const groups = [
+  { key: 'age', label: 'Age', options: ages.map((a) => ({ value: a, label: a.replace('-', '–') })) },
+  { key: 'lang', label: 'Language', options: langs.map((l) => ({ value: l, label: LANGUAGE_LABELS[l].native, lang: l, dir: LANGUAGE_LABELS[l].dir })) },
+  { key: 'topic', label: 'Topic', options: topics.map((t) => ({ value: t, label: TOPIC_LABELS[t] })) },
+  ...(hasFree && hasPaid
+    ? [{ key: 'access', label: 'Price', options: [{ value: 'free', label: 'Free' }, { value: 'paid', label: 'Paid' }] }]
+    : []),
+].filter((g) => g.options.length > 1);
 ---
-<BaseLayout title="Stories" noindex>
-  <PageIntro eyebrow="Library" title="Stories to open. Stories to return to." lede="The library, with filters for age, language, topic and free/paid, arrives in Phase 2." />
+<BaseLayout
+  title="Stories"
+  description="Children's stories from Stories Ink for ages 0–12, in English, Yorùbá, Igbo, Hausa, French, Arabic and Swahili."
+>
+  <section class="container-si grid items-end gap-8 py-14 sm:py-20 md:grid-cols-[1fr_auto]">
+    <div>
+      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-palm">The library</p>
+      <h1 class="max-w-2xl text-4xl leading-tight sm:text-5xl">Stories to open. Stories to return to.</h1>
+      <p class="mt-5 max-w-2xl text-lg text-ink-soft">
+        Stories for ages 0–12, written to be read aloud and joined in. Many come in seven languages, each its own edition.
+      </p>
+    </div>
+    <RCHost pose="reading" size="md" class="hidden md:flex" />
+  </section>
+
+  <section class="container-si" aria-label="Story library">
+    {groups.length > 0 && (
+      <div class="mb-10 space-y-4 rounded-soft bg-calabash p-4 sm:p-5" data-filters hidden>
+        {groups.map((g) => (
+          <fieldset class="flex flex-wrap items-center gap-2">
+            <legend class="float-left mr-2 w-20 text-sm font-semibold text-ink-soft">{g.label}</legend>
+            <button type="button" class="chip" data-group={g.key} data-value="" aria-pressed="true">All</button>
+            {g.options.map((o) => (
+              <button
+                type="button"
+                class="chip"
+                data-group={g.key}
+                data-value={o.value}
+                aria-pressed="false"
+                lang={'lang' in o ? o.lang : undefined}
+                dir={'dir' in o ? o.dir : undefined}
+              >
+                {o.label}
+              </button>
+            ))}
+          </fieldset>
+        ))}
+        <p class="text-sm text-ink-soft" aria-live="polite" data-count></p>
+      </div>
+    )}
+
+    <div class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3" data-grid>
+      {stories.map((story) => <StoryCard story={story} />)}
+    </div>
+    <p class="hidden py-12 text-center text-lg text-ink-soft" data-empty>
+      No stories match all of those yet. Try removing a filter. New stories arrive every season.
+    </p>
+  </section>
 </BaseLayout>
+
+<style>
+  .chip {
+    min-height: 2.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(28 28 30 / 0.15);
+    background: var(--color-paper);
+    padding: 0.375rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .chip:hover {
+    border-color: var(--color-palm);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--color-palm);
+    border-color: var(--color-palm);
+    color: var(--color-paper);
+  }
+</style>
+
+<script>
+  // Progressive enhancement: without JS every story is simply listed.
+  const panel = document.querySelector<HTMLElement>('[data-filters]');
+  if (panel) {
+    panel.hidden = false;
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-story-card]')];
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const count = panel.querySelector<HTMLElement>('[data-count]')!;
+    const active: Record<string, string> = {};
+    const matches = (card: HTMLElement) =>
+      (!active.age || card.dataset.age === active.age) &&
+      (!active.lang || card.dataset.langs!.split(' ').includes(active.lang)) &&
+      (!active.topic || card.dataset.topics!.split(' ').includes(active.topic)) &&
+      (!active.access || card.dataset.access === active.access);
+    const render = () => {
+      let shown = 0;
+      cards.forEach((c) => {
+        const ok = matches(c);
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      empty.classList.toggle('hidden', shown > 0);
+      count.textContent = `Showing ${shown} of ${cards.length} ${cards.length === 1 ? 'story' : 'stories'}`;
+    };
+    panel.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-group]');
+      if (!btn) return;
+      const group = btn.dataset.group!;
+      active[group] = btn.dataset.value!;
+      panel.querySelectorAll<HTMLButtonElement>(`button[data-group="${group}"]`).forEach((b) =>
+        b.setAttribute('aria-pressed', String(b === btn)),
+      );
+      render();
+    });
+    render();
+  }
+</script>

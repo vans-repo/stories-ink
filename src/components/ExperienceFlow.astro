@@ -1,0 +1,22 @@
+---
+interface Props {
+  steps?: string[];
+}
+const { steps = ['Welcome', 'Warm-up', 'Story', 'Participation', 'Closing'] } = Astro.props;
+const notes: Record<string, string> = {
+  Welcome: 'Everyone is gathered in and made welcome.',
+  'Warm-up': 'Voices and hands get ready: a chant, a clap, a rhythm.',
+  Story: 'The story is told with the room, not at it.',
+  Participation: 'Call-and-response, movement and children helping to tell it.',
+  Closing: 'A last song, and a story to carry home.',
+};
+---
+<ol class="grid gap-4 sm:grid-cols-5">
+  {steps.map((step, i) => (
+    <li class="relative rounded-soft bg-paper p-5">
+      <span class="grid size-9 place-items-center rounded-full bg-palm font-semibold text-paper" aria-hidden="true">{i + 1}</span>
+      <h3 class="mt-3 font-sans text-base font-semibold">{step}</h3>
+      {notes[step] && <p class="mt-1 text-sm text-ink-soft">{notes[step]}</p>}
+    </li>
+  ))}
+</ol>

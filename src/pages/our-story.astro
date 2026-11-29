@@ -1,8 +1,85 @@
 ---
-// Phase 1 placeholder. Built out in a later phase (see the roadmap).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import RCHost from '../components/RCHost.astro';
+import { site, bookingCta } from '../config/site';
+
+// [P] Draft beliefs, aligned to the brand's creative principles. Owner to approve.
+const beliefs = [
+  { title: 'Children belong inside the story.', text: 'A story should invite them to answer, sing, clap and imagine, not just sit and watch.' },
+  { title: 'Feeling comes before the lesson.', text: 'Children discover what a story means through what its characters live through. We never lecture.' },
+  { title: 'Warmth over noise.', text: 'Thoughtful pacing and room to imagine matter more than flashing lights.' },
+  { title: 'Culture is the story, not the decoration.', text: 'Nigerian names, places, languages and oral traditions are where our stories come from.' },
+  { title: 'A good story is worth returning to.', text: 'We make stories families read again, chant again and carry with them.' },
+];
+const building = [
+  { title: 'Family-built', text: 'Made by a family, for families, and for the schools and communities around them.' },
+  { title: 'Participatory', text: 'Call-and-response, rhythm and repeated lines are built into every story.' },
+  { title: 'A storytelling house', text: 'Books, read-alongs, the studio with R.C and live storytelling: many doors into one world.' },
+];
 ---
-<BaseLayout title="Our Story" noindex>
-  <PageIntro eyebrow="Our Story" title="It began with a feeling." lede="The story of how Stories Ink began arrives in Phase 2, in words the family approves." />
+<BaseLayout title="Our Story" description={`How Stories Ink, the family-built participatory storytelling house founded by ${site.founder}, began, and what we believe.`}>
+  <section class="container-si py-14 sm:py-20">
+    <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-palm">Our Story</p>
+    <h1 class="max-w-3xl text-4xl leading-tight sm:text-6xl">It began with a feeling.</h1>
+    <div class="mt-8 max-w-2xl space-y-5 font-serif text-xl leading-relaxed text-ink-soft">
+      {/* [C] Origin story: Claude drafts from the brand narrative, owner approves the wording.  */}
+      <p>
+        Stories Ink was founded by <strong class="text-ink">{site.founder}</strong> around a simple feeling: that the best stories are
+        the ones we tell together, where everyone has a part, a line to call back and a reason to come back.
+      </p>
+      <p>The fuller story of how it began is being written, in the family's own words.</p>
+    </div>
+  </section>
+
+  <section class="bg-calabash py-16 sm:py-20">
+    <div class="container-si">
+      <h2 class="text-3xl sm:text-4xl">What we're building</h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-3">
+        {building.map((b) => (
+          <li class="rounded-soft bg-paper p-6">
+            <h3 class="text-xl">{b.title}</h3>
+            <p class="mt-2 text-ink-soft">{b.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-20">
+    <div class="container-si max-w-3xl">
+      <h2 class="text-3xl sm:text-4xl">What we believe</h2>
+      <ol class="mt-8 space-y-6">
+        {beliefs.map((b, i) => (
+          <li class="grid grid-cols-[2.5rem_1fr] gap-4">
+            <span class="font-serif text-3xl text-laterite" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="text-xl">{b.title}</h3>
+              <p class="mt-1 text-ink-soft">{b.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-palm py-16 text-paper sm:py-20">
+    <div class="container-si text-center">
+      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3 font-serif text-3xl sm:text-4xl">
+        {site.pillars.map((p) => <li>{p}</li>)}
+      </ul>
+      <p class="mx-auto mt-8 max-w-2xl font-serif text-xl italic text-paper/90">{site.promise}</p>
+    </div>
+  </section>
+
+  {/* The family behind Stories Ink: hidden until real, consented photos exist.  */}
+
+  <section class="py-16 sm:py-20">
+    <div class="container-si flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+      <RCHost pose="hands-clasped" size="md" />
+      <div class="flex flex-wrap gap-3">
+        <a href="/stories" class="btn-primary">Explore Stories</a>
+        <a href={bookingCta.href} class="btn-secondary">{bookingCta.label}</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,8 +1,77 @@
 ---
-// Phase 1 placeholder. Built out in a later phase (see the roadmap).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import StoryCard from '../components/StoryCard.astro';
+import RCHost from '../components/RCHost.astro';
+import SignupBlock from '../components/SignupBlock.astro';
+import FaqList from '../components/FaqList.astro';
+import { site } from '../config/site';
+import { getStories, isFreeStory } from '../lib/stories';
+
+const stories = await getStories();
+const free = stories.filter(isFreeStory);
+const emailFree = free.find((s) => s.data.access === 'free-email');
 ---
-<BaseLayout title="For Families" noindex>
-  <PageIntro eyebrow="For Families" title="Come find a story." lede="Free stories, read-alongs and a little more story in your inbox arrive in Phase 2." />
+<BaseLayout title="For Families" description="Free stories, read-alongs and story updates for families from Stories Ink.">
+  <section class="container-si grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[1.3fr_1fr]">
+    <div>
+      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-palm">For Families</p>
+      <h1 class="text-4xl leading-tight sm:text-5xl">Come find a story.</h1>
+      <p class="mt-5 max-w-xl text-lg text-ink-soft">{site.promise}</p>
+    </div>
+    <div class="justify-self-center md:justify-self-end"><RCHost pose="welcoming" size="lg" /></div>
+  </section>
+
+  {free.length > 0 && (
+    <section id="free-story" class="scroll-mt-20 bg-calabash py-16 sm:py-20">
+      <div class="container-si grid gap-10 md:grid-cols-[minmax(0,300px)_1fr]">
+        <div class="mx-auto w-full max-w-xs md:max-w-none">{free.slice(0, 1).map((s) => <StoryCard story={s} />)}</div>
+        <div class="max-w-xl">
+          <h2 class="text-3xl sm:text-4xl">Start with a free story.</h2>
+          {emailFree && (
+            <>
+              <p class="mt-4 text-lg text-ink-soft">
+                <em>{emailFree.data.title}</em> is yours free as an e-book. Tell us where to send it and it will arrive in your inbox.
+              </p>
+              <ul class="mt-5 space-y-2 text-ink-soft">
+                <li>✓ We only ask for your email address (and your first name, if you like).</li>
+                <li>✓ We never ask for your child's name or age.</li>
+                <li>✓ You can unsubscribe from our emails at any time.</li>
+              </ul>
+              {/* The email form is wired to the email provider in Phase 3.  */}
+              <p class="mt-6 font-medium text-palm">The free download opens very soon.</p>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="py-16 sm:py-20">
+    <div class="container-si">
+      <h2 class="text-3xl sm:text-4xl">Read, listen, follow along.</h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-3">
+        <li class="relative rounded-soft border border-calabash p-6 hover:border-laterite">
+          <h3 class="text-xl"><a href="/stories" class="after:absolute after:inset-0">Read together</a></h3>
+          <p class="mt-2 text-ink-soft">Books for ages 0–12, with lines and chants for your child to say with you.</p>
+        </li>
+        <li class="relative rounded-soft border border-calabash p-6 hover:border-laterite">
+          <h3 class="text-xl"><a href="/studios" class="after:absolute after:inset-0">Watch with R.C</a></h3>
+          <p class="mt-2 text-ink-soft">Letter of the Day with R.C, and read-alongs as they arrive.</p>
+        </li>
+        <li class="relative rounded-soft border border-calabash p-6 hover:border-laterite">
+          <h3 class="text-xl"><a href="/live" class="after:absolute after:inset-0">Gather in person</a></h3>
+          <p class="mt-2 text-ink-soft">Bring Stories Ink Live to your child's school, library or celebration.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <SignupBlock />
+
+  <section class="py-16 sm:py-20">
+    <div class="container-si max-w-3xl">
+      <h2 class="mb-6 text-3xl sm:text-4xl">Questions from families</h2>
+      <FaqList group="families" />
+    </div>
+  </section>
 </BaseLayout>

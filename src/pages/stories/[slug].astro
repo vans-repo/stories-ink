@@ -1,30 +1,163 @@
 ---
-// Phase 1 placeholder story page: proves one page per content file. The full
-// template (editions, Selar buttons, preview, folklore note) is Phase 2.
-import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageIntro from '../../components/PageIntro.astro';
-import { LANGUAGE_LABELS } from '../../config/vocab';
+import StoryCover from '../../components/StoryCover.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import RCHost from '../../components/RCHost.astro';
+import LiteYouTube from '../../components/LiteYouTube.astro';
+import {
+  getStories, ageLabel, topicLabel, languageOf, editionState, formatPrice, relatedStories, isFreeStory, type Story,
+} from '../../lib/stories';
 
 export async function getStaticPaths() {
-  const stories = await getCollection('stories', ({ data }) => data.published);
-  return stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
+  const all = await getStories();
+  return all.map((story) => ({ params: { slug: story.id }, props: { story, all } }));
 }
-const { story } = Astro.props;
+const { story, all } = Astro.props as { story: Story; all: Story[] };
 const { data } = story;
+const video = data.relatedVideo ? await getEntry(data.relatedVideo) : undefined;
+const related = relatedStories(story, all);
+const free = isFreeStory(story);
+const formatLabels: Record<string, string> = { ebook: 'E-book', print: 'Print', audio: 'Audio', 'read-along': 'Read-along' };
+const hasTaste = data.previewImages.length > 0 || (video && video.data.published);
+const editions = data.editions.map((e) => ({ e, lang: languageOf(e.language), state: editionState(e), price: formatPrice(e) }));
+const anyAvailable = editions.some((x) => x.state.kind !== 'soon');
 ---
-<BaseLayout title={data.title} noindex>
-  <PageIntro eyebrow={`Ages ${data.ageBand.replace('-', '–')}`} title={data.title} lede={data.synopsis ?? 'About this story: coming soon.'}>
-    <h2 class="mt-10 text-2xl">Choose your edition</h2>
-    <ul class="mt-4 flex flex-wrap gap-2">
-      {data.editions.map((e) => {
-        const lang = LANGUAGE_LABELS[e.language];
-        return (
-          <li lang={e.language} dir={lang.dir} class="rounded-full bg-calabash px-4 py-2 text-sm">
-            {lang.native} · {e.available && (e.isFree || e.selarUrl) ? (e.isFree ? 'Free' : 'Buy') : 'Coming soon'}
+<BaseLayout title={data.title} description={data.synopsis ?? `${data.title}: a Stories Ink story for ${ageLabel(data.ageBand).toLowerCase()}.`}>
+  <nav aria-label="Breadcrumb" class="container-si pt-6 text-sm text-ink-soft">
+    <a href="/stories" class="underline underline-offset-4 hover:text-laterite-dark">Stories</a>
+    <span aria-hidden="true"> / </span>
+    <span aria-current="page">{data.title}</span>
+  </nav>
+
+  {/* Cover + key facts  */}
+  <section class="container-si grid gap-10 py-10 md:grid-cols-[minmax(0,360px)_1fr] md:py-14">
+    <div class="mx-auto w-full max-w-[240px] sm:max-w-xs md:max-w-none">
+      <StoryCover story={story} size="hero" eager />
+    </div>
+    <div>
+      <p class="flex flex-wrap gap-x-3 text-sm font-semibold uppercase tracking-wider text-palm">
+        <span>{ageLabel(data.ageBand)}</span>
+        {data.season === 'christmas' && <span class="text-laterite-dark">Christmas</span>}
+        {free && <span class="rounded-full bg-rc-yellow px-2 text-ink">Free</span>}
+      </p>
+      <h1 class="mt-2 text-4xl leading-tight sm:text-5xl">{data.title}</h1>
+      <dl class="mt-6 grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+        <dt class="font-semibold">Topics</dt>
+        <dd class="text-ink-soft">{data.topics.map(topicLabel).join(' · ')}</dd>
+        {data.formats.length > 0 && (
+          <>
+            <dt class="font-semibold">Formats</dt>
+            <dd class="text-ink-soft">{data.formats.map((f) => formatLabels[f]).join(' · ')}</dd>
+          </>
+        )}
+        <dt class="font-semibold">Languages</dt>
+        <dd class="text-ink-soft">{editions.map((x) => x.lang.name).join(' · ')}</dd>
+      </dl>
+      <a href="#editions" class="btn-primary mt-8">{free ? 'Get this story free' : 'Choose your edition'}</a>
+      {data.rcPick && <RCHost pose="pointing" size="sm" message={data.rcPick} class="mt-8" />}
+    </div>
+  </section>
+
+  {/* About the story  */}
+  <section class="border-t border-calabash py-12">
+    <div class="container-si max-w-3xl">
+      <h2 class="text-2xl sm:text-3xl">About the story</h2>
+      {data.synopsis || data.description ? (
+        <div class="mt-4 space-y-4 text-lg text-ink-soft">
+          {data.synopsis && <p>{data.synopsis}</p>}
+          {data.description && <p>{data.description}</p>}
+        </div>
+      ) : (
+        <p class="mt-4 text-lg text-ink-soft">A fuller introduction to this story is on its way.</p>
+      )}
+    </div>
+  </section>
+
+  {/* A little taste  */}
+  {hasTaste && (
+    <section class="bg-calabash py-12">
+      <div class="container-si">
+        <h2 class="text-2xl sm:text-3xl">A little taste</h2>
+        {data.previewImages.length > 0 && (
+          <div class="mt-6 flex snap-x gap-4 overflow-x-auto pb-2">
+            {data.previewImages.map((img) => (
+              <Picture src={img.src} alt={img.alt} widths={[480, 800]} sizes="(min-width: 768px) 560px, 85vw" formats={["avif", "webp"]} pictureAttributes={{ class: "w-[85%] shrink-0 snap-start sm:w-[560px]" }} class="w-full rounded-soft" />
+            ))}
+          </div>
+        )}
+        {video && video.data.published && (
+          <div class="mt-6 max-w-2xl"><LiteYouTube id={video.data.youtubeId} title={video.data.title} /></div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {/* Participation line  */}
+  {data.participation && (
+    <section class="py-12">
+      <div class="container-si max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl">Say it together</h2>
+        <div class="mt-6 flex flex-col gap-4 font-read text-2xl sm:text-3xl">
+          <p class="bubble self-start">{data.participation.call}</p>
+          {data.participation.response && <p class="bubble self-end bg-rc-yellow/40 after:!left-auto after:right-5 after:!border-t-rc-yellow/40">{data.participation.response}</p>}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* Choose your edition  */}
+  <section id="editions" class="scroll-mt-20 border-t border-calabash py-12">
+    <div class="container-si">
+      <h2 class="text-2xl sm:text-3xl">Choose your edition</h2>
+      <p class="mt-2 text-ink-soft">Each language is its own complete book.</p>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {editions.map(({ e, lang, state, price }) => (
+          <li class="flex items-center justify-between gap-4 rounded-soft border border-calabash bg-paper p-4">
+            <div>
+              <p class="text-lg font-semibold" lang={e.language} dir={lang.dir}>{lang.native}</p>
+              {lang.native !== lang.name && <p class="text-xs text-ink-soft">{lang.name}</p>}
+              {state.kind === 'buy' && price && <p class="mt-1 text-sm text-ink-soft">{price}</p>}
+            </div>
+            {state.kind === 'buy' && (
+              <a href={state.href} class="btn-primary" rel="noopener" data-track="selar" data-story={story.id} data-lang={e.language}>Buy</a>
+            )}
+            {state.kind === 'free' && (
+              state.href
+                ? <a href={state.href} class="btn-primary" rel="noopener" data-track="free-story">Get it free</a>
+                : <a href={`/families#free-story`} class="btn-primary">Get it free</a>
+            )}
+            {state.kind === 'soon' && <span class="text-sm font-medium text-ink-soft">Coming soon</span>}
           </li>
-        );
-      })}
-    </ul>
-  </PageIntro>
+        ))}
+      </ul>
+      {!anyAvailable && free && (
+        <p class="mt-4 text-sm text-ink-soft">The free download opens very soon.</p>
+      )}
+    </div>
+  </section>
+
+  {/* Where this story comes from  */}
+  {data.folklore && (
+    <section class="bg-calabash py-12">
+      <div class="container-si max-w-3xl">
+        <h2 class="text-2xl sm:text-3xl">Where this story comes from</h2>
+        <p class="mt-2 text-sm font-semibold text-palm">{data.folklore.characters.join(' · ')}</p>
+        <p class="mt-4 text-lg text-ink-soft">{data.folklore.note}</p>
+      </div>
+    </section>
+  )}
+
+  {/* You might also enjoy  */}
+  {related.length > 0 && (
+    <section class="py-14">
+      <div class="container-si">
+        <h2 class="text-2xl sm:text-3xl">You might also enjoy</h2>
+        <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
+          {related.map((s) => <StoryCard story={s} />)}
+        </div>
+      </div>
+    </section>
+  )}
 </BaseLayout>

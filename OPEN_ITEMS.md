@@ -49,6 +49,14 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - [ ] Vercel project connected to the GitHub repo (Phase 1 deploy)
 - [ ] Resend (transactional email), Cloudflare Turnstile (spam), Google Sheet + service account for the enquiry log (Phase 3)
 
+## Draft copy written in Phase 2 [P]: owner to approve or rewrite
+- **Our Story:** the opening origin lines (a holding paragraph until the founder story is approved), "What we're building" (3 items) and "What we believe" (5 beliefs) → `src/pages/our-story.astro`
+- **R.C descriptions** on Home ("The face of Stories Ink") and Studios, using only documented traits → `src/pages/index.astro`, `src/pages/studios.astro`
+- **Live:** the five flow-step descriptions → `src/components/ExperienceFlow.astro`
+- **FAQs:** 10 published drafts; 3 organisation answers (service area, lead time, day-of needs) are written as `[C]` and stay unpublished until confirmed → `src/content/faqs/`
+- **Partnerships:** "What we bring" and "Who we work with" → `src/pages/partnerships.astro`
+- **R.C's pick:** no book has an `rcPick` line yet. Add one per book once R.C's voice is settled.
+
 ## Decisions made during the build (for the owner to see)
 - **Button colour:** Paper text on brand Laterite (#B85C38) is 4.22:1, just under the WCAG AA minimum of 4.5:1. Buttons use a deeper Laterite (#9A4A2B, 5.76:1). Brand Laterite stays for large type and accents.
 - **Astro 5.18** is pinned (stable, well-known API). An upgrade to Astro 7 can happen later as its own task.

@@ -1,8 +1,131 @@
 ---
-// Phase 1 placeholder. Built out in a later phase (see the roadmap).
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageIntro from '../../components/PageIntro.astro';
+import RCHost from '../../components/RCHost.astro';
+import ExperienceFlow from '../../components/ExperienceFlow.astro';
+import LiteYouTube from '../../components/LiteYouTube.astro';
+import FaqList from '../../components/FaqList.astro';
+import BookingBand from '../../components/BookingBand.astro';
+import { bookingCta } from '../../config/site';
+import { getVideos } from '../../lib/videos';
+
+const offers = (await getCollection('experiences', ({ data }) => data.published)).sort((a, b) => a.data.order - b.data.order);
+const demo = (await getVideos('live-demo'))[0];
+
+const TBC = 'Confirmed when you enquire';
+const facts = (o: (typeof offers)[number]) => [
+  { label: 'Duration', value: o.data.duration },
+  { label: 'Ages', value: o.data.ages },
+  { label: 'Group size', value: o.data.groupSize },
+];
+
+// "What can we arrange?": shows only what has been confirmed for at least one offer.
+const arrange = [
+  { label: 'Ages', values: offers.map((o) => o.data.ages) },
+  { label: 'Duration', values: offers.map((o) => o.data.duration) },
+  { label: 'Group size', values: offers.map((o) => o.data.groupSize) },
+  { label: 'Location & equipment', values: offers.map((o) => o.data.logistics) },
+  { label: 'Pricing', values: offers.map((o) => o.data.pricingNote) },
+]
+  .map((r) => ({ label: r.label, values: [...new Set(r.values.filter((v): v is string => Boolean(v)))] }))
+  .filter((r) => r.values.length > 0);
+
+const settings = ['Schools', 'Churches', 'Celebrations', 'Festivals & community', 'Libraries', 'CSR'];
 ---
-<BaseLayout title="Live" noindex>
-  <PageIntro eyebrow="Stories Ink Live" title="A story is even better when you're part of it." lede="We don't just tell stories. We bring people into them." />
+<BaseLayout
+  title="Stories Ink Live"
+  description="Live, participatory storytelling for schools, churches, celebrations, festivals, libraries and CSR programmes. Book Stories Ink Live."
+>
+  <section class="container-si grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[1.3fr_1fr]">
+    <div>
+      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-palm">Stories Ink Live</p>
+      <h1 class="text-4xl leading-tight sm:text-5xl">A story is even better when you're part of it.</h1>
+      <p class="mt-5 max-w-xl text-lg text-ink-soft">We don't just tell stories. We bring people into them.</p>
+      <a href={bookingCta.href} class="btn-primary mt-8">{bookingCta.label}</a>
+    </div>
+    <div class="justify-self-center md:justify-self-end"><RCHost pose="welcoming" size="lg" /></div>
+  </section>
+
+  {/* Settings strip  */}
+  <section class="border-y border-calabash py-6" aria-label="Where we tell stories">
+    <ul class="container-si flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold uppercase tracking-wider text-palm">
+      {settings.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  {/* The three offers  */}
+  <section class="py-16 sm:py-20">
+    <div class="container-si">
+      <h2 class="text-3xl sm:text-4xl">Three ways to gather.</h2>
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        {offers.map((o) => (
+          <article class="flex flex-col rounded-soft bg-calabash p-6 sm:p-8">
+            <h3 class="text-2xl">{o.data.title}</h3>
+            <p class="mt-3 text-ink-soft">{o.data.summary}</p>
+            {o.data.settings.length > 0 && <p class="mt-4 text-sm font-semibold text-palm">{o.data.settings.join(' · ')}</p>}
+            <dl class="mt-6 space-y-1 border-t border-ink/10 pt-4 text-sm">
+              {facts(o).map((f) => (
+                <div class="flex justify-between gap-4">
+                  <dt class="font-semibold">{f.label}</dt>
+                  <dd class:list={['text-right', f.value ? 'text-ink' : 'text-ink-soft italic']}>{f.value ?? TBC}</dd>
+                </div>
+              ))}
+            </dl>
+            <a href={`${bookingCta.href}?experience=${o.id}`} class="btn-secondary mt-6 self-start">{o.data.ctaLabel}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Flow  */}
+  <section class="bg-calabash py-16 sm:py-20">
+    <div class="container-si">
+      <h2 class="text-3xl sm:text-4xl">How a Stories Ink Live session flows.</h2>
+      <p class="mt-3 max-w-2xl text-ink-soft">Every session follows the same shape, so children know they are invited in from the very start.</p>
+      <div class="mt-10"><ExperienceFlow /></div>
+    </div>
+  </section>
+
+  {demo && (
+    <section class="py-16 sm:py-20">
+      <div class="container-si max-w-4xl">
+        <h2 class="text-3xl sm:text-4xl">See it in the room.</h2>
+        <div class="mt-8"><LiteYouTube id={demo.data.youtubeId} title={demo.data.title} /></div>
+      </div>
+    </section>
+  )}
+
+  {/* What can we arrange?  */}
+  <section class="py-16 sm:py-20">
+    <div class="container-si max-w-3xl">
+      <h2 class="text-3xl sm:text-4xl">What can we arrange?</h2>
+      {arrange.length > 0 ? (
+        <dl class="mt-8 divide-y divide-calabash border-y border-calabash">
+          {arrange.map((r) => (
+            <div class="grid gap-1 py-4 sm:grid-cols-[200px_1fr]">
+              <dt class="font-semibold">{r.label}</dt>
+              <dd class="text-ink-soft">{r.values.join(' · ')}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p class="mt-4 text-lg text-ink-soft">
+          Every group is different. Tell us about your children, your space and your date, and we'll shape the session
+          with you. Ages, timing, group size and pricing are confirmed when you enquire.
+        </p>
+      )}
+    </div>
+  </section>
+
+  {/* Organisation FAQ  */}
+  <section class="pb-16 sm:pb-20">
+    <div class="container-si max-w-3xl">
+      <h2 class="mb-6 text-3xl sm:text-4xl">Questions from organisers</h2>
+      <FaqList group="organisations" />
+      <p class="mt-6 text-ink-soft">More answers on the <a href="/faq" class="font-semibold text-laterite-dark underline underline-offset-4">FAQ page</a>.</p>
+    </div>
+  </section>
+
+  <BookingBand />
 </BaseLayout>

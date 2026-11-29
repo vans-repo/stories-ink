@@ -1,0 +1,7 @@
+{
+  "question": "Is my booking confirmed when I send the form?",
+  "answer": "Not yet. The form starts the conversation. We'll reply to confirm availability, the details and the price, and your date is booked once we've both agreed.",
+  "group": "organisations",
+  "order": 3,
+  "published": true
+}

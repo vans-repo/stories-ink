@@ -1,8 +1,56 @@
 ---
-// Phase 1 placeholder. Built out in a later phase (see the roadmap).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import RCHost from '../components/RCHost.astro';
+import { site } from '../config/site';
+
+const bring = [
+  { title: 'Stories children join in with', text: 'Participatory storytelling built on rhythm, call-and-response and repeated lines.' },
+  { title: 'Seven languages', text: 'Books in English, Yorùbá, Igbo, Hausa, French, Arabic and Swahili, each a complete edition.' },
+  { title: 'Books, studio and live', text: 'Stories on the page, on screen with R.C, and in the room.' },
+];
+const who = ['Schools & libraries', 'Literacy & children’s organisations', 'Community programmes', 'Festivals & events', 'CSR & foundations'];
 ---
-<BaseLayout title="Partnerships" noindex>
-  <PageIntro eyebrow="Partnerships" title="Let's create something worth gathering around." lede="Partnership details and an enquiry form arrive in Phase 2–3." />
+<BaseLayout title="Partnerships" description="Partner with Stories Ink on storytelling for children: schools, libraries, literacy organisations, community programmes and CSR.">
+  <section class="container-si grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[1.3fr_1fr]">
+    <div>
+      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-palm">Partnerships</p>
+      <h1 class="text-4xl leading-tight sm:text-5xl">Let's create something worth gathering around.</h1>
+      <p class="mt-5 max-w-xl text-lg text-ink-soft">
+        We work with organisations who care about children's reading, language, emotional growth and community, and who
+        want stories at the heart of that work.
+      </p>
+    </div>
+    <div class="justify-self-center md:justify-self-end"><RCHost pose="hands-clasped" size="lg" /></div>
+  </section>
+
+  <section class="bg-calabash py-16 sm:py-20">
+    <div class="container-si grid gap-12 lg:grid-cols-[1.5fr_1fr]">
+      <div>
+        <h2 class="text-3xl">What we bring</h2>
+        <ul class="mt-6 space-y-5">
+          {bring.map((b) => (
+            <li>
+              <h3 class="font-sans text-lg font-semibold">{b.title}</h3>
+              <p class="text-ink-soft">{b.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-3xl">Who we work with</h2>
+        <ul class="mt-6 space-y-2 text-lg">{who.map((w) => <li>{w}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="enquire" class="py-16 sm:py-20">
+    <div class="container-si max-w-2xl">
+      <h2 class="text-3xl">Start a conversation</h2>
+      {/* Partnership enquiry form arrives in Phase 3 (same pipeline as bookings).  */}
+      <p class="mt-4 text-lg text-ink-soft">
+        The partnership enquiry form opens very soon.
+        {site.contactEmail && <>Until then, write to us at <a href={`mailto:${site.contactEmail}`} class="font-semibold text-laterite-dark underline">{site.contactEmail}</a>.</>}
+      </p>
+    </div>
+  </section>
 </BaseLayout>

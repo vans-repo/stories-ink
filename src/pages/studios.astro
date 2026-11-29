@@ -1,8 +1,70 @@
 ---
-// Phase 1 placeholder. Built out in a later phase (see the roadmap).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import RCHost from '../components/RCHost.astro';
+import LiteYouTube from '../components/LiteYouTube.astro';
+import { site } from '../config/site';
+import { getVideos } from '../lib/videos';
+import { getStories } from '../lib/stories';
+
+const letters = await getVideos('letter-of-the-day');
+const readAlongs = await getVideos('read-along');
+const stories = await getStories();
+const storyFor = (id?: string) => stories.find((s) => s.id === id);
 ---
-<BaseLayout title="Studios" noindex>
-  <PageIntro eyebrow="Studios" title="Watch and listen with R.C." lede="Letter of the Day with R.C, read-alongs and audio stories arrive in Phase 2." />
+<BaseLayout title="Studios" description="Watch and listen with R.C: Letter of the Day with R.C, read-alongs and audio stories from Stories Ink.">
+  <section class="bg-ink py-14 text-paper sm:py-20">
+    <div class="container-si grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
+      <div>
+        <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-rc-yellow">Stories Ink Studios</p>
+        <h1 class="text-4xl leading-tight sm:text-5xl">Watch and listen with R.C.</h1>
+        <p class="mt-5 max-w-xl text-lg text-paper/85">
+          The studio is R.C's home base. Warm, curious, a little opinionated and gently comic, he hosts
+          <em>Letter of the Day with R.C</em>, with read-alongs and audio stories alongside.
+        </p>
+        {site.social.youtube && (
+          <a href={site.social.youtube} rel="noopener" class="btn mt-8 bg-rc-yellow text-ink hover:bg-paper" data-track="youtube">Subscribe on YouTube</a>
+        )}
+      </div>
+      <div class="justify-self-center md:justify-self-end"><RCHost pose="laughing" size="lg" /></div>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-20">
+    <div class="container-si">
+      <h2 class="text-3xl sm:text-4xl">Letter of the Day with R.C</h2>
+      <p class="mt-3 max-w-2xl text-ink-soft">One letter at a time, with words from home: calabash, calm, and many more.</p>
+      {letters.length > 0 ? (
+        <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {letters.map((v) => (
+            <li>
+              <LiteYouTube id={v.data.youtubeId} title={v.data.title} />
+              <p class="mt-2 font-semibold">{v.data.title}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-8 rounded-soft bg-calabash p-6 text-ink-soft">New episodes are being gathered here. Check back soon.</p>
+      )}
+    </div>
+  </section>
+
+  {readAlongs.length > 0 && (
+    <section class="bg-calabash py-16 sm:py-20">
+      <div class="container-si">
+        <h2 class="text-3xl sm:text-4xl">Read-alongs & audio stories</h2>
+        <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {readAlongs.map((v) => {
+            const story = storyFor(v.data.story?.id);
+            return (
+              <li>
+                <LiteYouTube id={v.data.youtubeId} title={v.data.title} />
+                <p class="mt-2 font-semibold">{v.data.title}</p>
+                {story && <a href={`/stories/${story.id}`} class="text-sm text-laterite-dark underline underline-offset-4">Get the book: {story.data.title}</a>}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )}
 </BaseLayout>

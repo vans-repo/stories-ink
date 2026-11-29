@@ -1,8 +1,50 @@
 ---
-// Phase 1 placeholder. Built out in a later phase (see the roadmap).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import RCHost from '../components/RCHost.astro';
+import { site, bookingCta, whatsappLink } from '../config/site';
+
+const routes = [
+  { title: 'Book Stories Ink Live', text: 'For schools, churches, celebrations, festivals, libraries and community events.', href: bookingCta.href, cta: 'Make a booking enquiry' },
+  { title: 'Questions about a story', text: 'Editions, languages, downloads or a purchase on Selar.', href: '/faq', cta: 'See the FAQ' },
+  { title: 'Partnerships', text: 'Literacy, community and CSR programmes built around stories.', href: '/partnerships', cta: 'Explore partnerships' },
+];
+const wa = whatsappLink('Hello Stories Ink! I have a question.');
+const channels = [
+  { label: 'Email', value: site.contactEmail, href: site.contactEmail ? `mailto:${site.contactEmail}` : null },
+  { label: 'WhatsApp', value: 'Chat with us', href: wa },
+  { label: 'Instagram', value: 'Follow us', href: site.social.instagram },
+  { label: 'YouTube', value: 'Watch with R.C', href: site.social.youtube },
+].filter((c) => c.href);
 ---
-<BaseLayout title="Contact" noindex>
-  <PageIntro eyebrow="Contact" title="Say hello." lede="Contact routes arrive in Phase 2." />
+<BaseLayout title="Contact" description="Get in touch with Stories Ink: book a live storytelling session, ask about a story or start a partnership.">
+  <section class="container-si py-14 sm:py-20">
+    <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-palm">Contact</p>
+    <h1 class="max-w-3xl text-4xl leading-tight sm:text-5xl">Say hello.</h1>
+    <p class="mt-5 max-w-xl text-lg text-ink-soft">Tell us what you're looking for and we'll point you the right way.</p>
+
+    <ul class="mt-10 grid gap-6 md:grid-cols-3">
+      {routes.map((r) => (
+        <li class="flex flex-col rounded-soft bg-calabash p-6">
+          <h2 class="text-2xl">{r.title}</h2>
+          <p class="mt-2 flex-1 text-ink-soft">{r.text}</p>
+          <a href={r.href} class="btn-secondary mt-6 self-start">{r.cta}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {channels.length > 0 && (
+    <section class="pb-16">
+      <div class="container-si">
+        <h2 class="text-2xl">Other ways to reach us</h2>
+        <ul class="mt-6 flex flex-wrap gap-3">
+          {channels.map((c) => (
+            <li><a href={c.href!} rel="noopener" class="btn-secondary" data-track={c.label.toLowerCase()}>{c.label}: {c.value}</a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="container-si pb-16"><RCHost pose="hands-clasped" size="sm" /></section>
 </BaseLayout>

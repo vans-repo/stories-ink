@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+interface Props {
+  group: 'families' | 'organisations';
+}
+const { group } = Astro.props;
+const faqs = (await getCollection('faqs', ({ data }) => data.published && data.group === group)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+{faqs.length > 0 && (
+  <div class="divide-y divide-calabash border-y border-calabash">
+    {faqs.map(({ data }) => (
+      <details class="group py-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+          {data.question}
+          <span class="text-2xl leading-none text-laterite-dark transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+        </summary>
+        <p class="mt-3 max-w-2xl text-ink-soft">{data.answer}</p>
+      </details>
+    ))}
+  </div>
+)}

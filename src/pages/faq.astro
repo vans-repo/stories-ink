@@ -1,8 +1,22 @@
 ---
-// Phase 1 placeholder. Built out in a later phase (see the roadmap).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+import FaqList from '../components/FaqList.astro';
+import { bookingCta } from '../config/site';
 ---
-<BaseLayout title="FAQ" noindex>
-  <PageIntro eyebrow="FAQ" title="Questions, answered." lede="The full FAQ arrives in Phase 2." />
+<BaseLayout title="FAQ" description="Answers to common questions from families and organisations about Stories Ink books, languages, free stories and Stories Ink Live.">
+  <section class="container-si max-w-3xl py-14 sm:py-20">
+    <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-palm">FAQ</p>
+    <h1 class="text-4xl leading-tight sm:text-5xl">Questions, answered.</h1>
+
+    <h2 class="mb-6 mt-14 text-3xl">For families</h2>
+    <FaqList group="families" />
+
+    <h2 class="mb-6 mt-14 text-3xl">For schools and organisations</h2>
+    <FaqList group="organisations" />
+
+    <p class="mt-12 text-lg text-ink-soft">
+      Still wondering? <a href="/contact" class="font-semibold text-laterite-dark underline underline-offset-4">Get in touch</a>
+      or <a href={bookingCta.href} class="font-semibold text-laterite-dark underline underline-offset-4">start a booking enquiry</a>.
+    </p>
+  </section>
 </BaseLayout>
