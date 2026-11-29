@@ -1,0 +1,27 @@
+{
+  "title": "Lami and the Whispering Book",
+  "ageBand": "6-8",
+  "topics": [
+    "literacy"
+  ],
+  "formats": [
+    "ebook"
+  ],
+  "editions": [
+    {
+      "language": "en",
+      "selarUrl": null,
+      "price": {
+        "NGN": null,
+        "USD": null
+      },
+      "isFree": true,
+      "available": false
+    }
+  ],
+  "access": "free-email",
+  "featured": true,
+  "synopsis": null,
+  "description": null,
+  "published": true
+}

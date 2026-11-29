@@ -1,0 +1,30 @@
+{
+  "title": "The Festival of Many Hands",
+  "ageBand": "6-8",
+  "topics": [
+    "community"
+  ],
+  "formats": [
+    "ebook"
+  ],
+  "editions": [
+    {
+      "language": "en",
+      "selarUrl": null,
+      "price": {
+        "NGN": null,
+        "USD": null
+      },
+      "isFree": false,
+      "available": false
+    }
+  ],
+  "access": "buy",
+  "participation": {
+    "call": "Who has hands?",
+    "response": "We have hands!"
+  },
+  "synopsis": null,
+  "description": null,
+  "published": true
+}

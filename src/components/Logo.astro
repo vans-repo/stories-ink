@@ -1,0 +1,23 @@
+---
+/**
+ * PLACEHOLDER LOGO. The final logo (likely with R.C's face) is on hold.
+ * When it arrives, replace the markup below. Nothing else in the site needs
+ * to change: every page uses <Logo />.
+ */
+interface Props {
+  tone?: 'ink' | 'paper';
+  class?: string;
+}
+const { tone = 'ink', class: className = '' } = Astro.props;
+---
+<a
+  href="/"
+  class:list={[
+    'font-serif text-2xl font-semibold tracking-tight no-underline',
+    tone === 'ink' ? 'text-ink' : 'text-paper',
+    className,
+  ]}
+  aria-label="Stories Ink home"
+>
+  Stories Ink
+</a>

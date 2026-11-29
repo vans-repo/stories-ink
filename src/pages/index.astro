@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RCHost from '../components/RCHost.astro';
+import { site, bookingCta } from '../config/site';
+import { LANGUAGE_LABELS } from '../config/vocab';
+
+// Phase 1: the hero plus a catalogue list read from the content files, which
+// proves the schema works. The full 9-section home page is Phase 2.
+const stories = (await getCollection('stories', ({ data }) => data.published)).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title),
+);
+---
+<BaseLayout>
+  <section class="container-si grid items-center gap-10 py-16 sm:py-24 md:grid-cols-[1.2fr_1fr]">
+    <div>
+      <h1 class="text-4xl leading-tight sm:text-6xl">Come. There's a story to tell.</h1>
+      <p class="mt-5 max-w-xl text-lg text-ink-soft">{site.tagline}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/stories" class="btn-primary">Explore Stories</a>
+        <a href={bookingCta.href} class="btn-secondary">{bookingCta.label}</a>
+      </div>
+    </div>
+    <RCHost pose="welcoming" size="lg" layout="stack" />
+  </section>
+
+  <section class="bg-calabash py-16">
+    <div class="container-si">
+      <h2 class="text-3xl">A house built around the telling.</h2>
+      <p class="mt-4 max-w-2xl font-serif text-xl italic text-ink-soft">{site.promise}</p>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {stories.map(({ id, data }) => (
+          <li class="rounded-soft bg-paper p-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-palm">Ages {data.ageBand.replace('-', '–')}</p>
+            <h3 class="mt-1 text-xl">{data.title}</h3>
+            <p class="mt-2 text-sm text-ink-soft">
+              {data.editions.map((e) => LANGUAGE_LABELS[e.language].name).join(' · ')}
+            </p>
+            {data.participation && (
+              <p class="bubble mt-4 text-base">
+                “{data.participation.call}” {data.participation.response && <span class="text-laterite-dark">“{data.participation.response}”</span>}
+              </p>
+            )}
+            <a href={`/stories/${id}`} class="mt-4 inline-block text-sm font-semibold text-laterite-dark underline underline-offset-4">Story page</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

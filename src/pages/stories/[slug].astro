@@ -1,0 +1,30 @@
+---
+// Phase 1 placeholder story page: proves one page per content file. The full
+// template (editions, Selar buttons, preview, folklore note) is Phase 2.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { LANGUAGE_LABELS } from '../../config/vocab';
+
+export async function getStaticPaths() {
+  const stories = await getCollection('stories', ({ data }) => data.published);
+  return stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
+}
+const { story } = Astro.props;
+const { data } = story;
+---
+<BaseLayout title={data.title} noindex>
+  <PageIntro eyebrow={`Ages ${data.ageBand.replace('-', '–')}`} title={data.title} lede={data.synopsis ?? 'About this story: coming soon.'}>
+    <h2 class="mt-10 text-2xl">Choose your edition</h2>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {data.editions.map((e) => {
+        const lang = LANGUAGE_LABELS[e.language];
+        return (
+          <li lang={e.language} dir={lang.dir} class="rounded-full bg-calabash px-4 py-2 text-sm">
+            {lang.native} · {e.available && (e.isFree || e.selarUrl) ? (e.isFree ? 'Free' : 'Buy') : 'Coming soon'}
+          </li>
+        );
+      })}
+    </ul>
+  </PageIntro>
+</BaseLayout>

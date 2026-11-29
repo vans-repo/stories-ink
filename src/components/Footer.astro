@@ -1,0 +1,42 @@
+---
+import Logo from './Logo.astro';
+import { site, footerNav, whatsappLink } from '../config/site';
+const wa = whatsappLink('Hello Stories Ink!');
+const channels = [
+  { label: 'Instagram', href: site.social.instagram },
+  { label: 'YouTube', href: site.social.youtube },
+  { label: 'WhatsApp', href: site.whatsappChannelUrl ?? wa },
+].filter((c): c is { label: string; href: string } => Boolean(c.href));
+const year = new Date().getFullYear();
+---
+<footer class="bg-palm text-paper">
+  <div class="container-si grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="space-y-3">
+      <Logo tone="paper" />
+      <p class="max-w-sm font-serif text-lg italic text-paper/90">{site.tagline}</p>
+      <p class="text-sm text-paper/80">{site.pillars.join(' · ')}</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul class="space-y-2 text-sm">
+        {footerNav.map((item) => (
+          <li><a href={item.href} class="hover:text-rc-yellow">{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="space-y-3 text-sm">
+      {channels.length > 0 && (
+        <ul class="space-y-2">
+          {channels.map((c) => (
+            <li><a href={c.href} rel="noopener" class="hover:text-rc-yellow">{c.label}</a></li>
+          ))}
+        </ul>
+      )}
+      <!-- Email + WhatsApp opt-in block arrives in Phase 3 (needs the email provider). -->
+    </div>
+  </div>
+  <div class="border-t border-paper/15">
+    <p class="container-si py-4 text-xs text-paper/75">© {year} Stories Ink. Made by a family. Made to be shared.</p>
+  </div>
+</footer>

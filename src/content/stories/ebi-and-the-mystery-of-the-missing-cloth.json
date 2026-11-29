@@ -1,0 +1,86 @@
+{
+  "title": "Ebi and the Mystery of the Missing Cloth",
+  "ageBand": "9-12",
+  "topics": [
+    "general-fiction"
+  ],
+  "formats": [
+    "ebook"
+  ],
+  "editions": [
+    {
+      "language": "en",
+      "selarUrl": null,
+      "price": {
+        "NGN": null,
+        "USD": null
+      },
+      "isFree": false,
+      "available": false
+    },
+    {
+      "language": "yo",
+      "selarUrl": null,
+      "price": {
+        "NGN": null,
+        "USD": null
+      },
+      "isFree": false,
+      "available": false
+    },
+    {
+      "language": "ig",
+      "selarUrl": null,
+      "price": {
+        "NGN": null,
+        "USD": null
+      },
+      "isFree": false,
+      "available": false
+    },
+    {
+      "language": "ha",
+      "selarUrl": null,
+      "price": {
+        "NGN": null,
+        "USD": null
+      },
+      "isFree": false,
+      "available": false
+    },
+    {
+      "language": "fr",
+      "selarUrl": null,
+      "price": {
+        "NGN": null,
+        "USD": null
+      },
+      "isFree": false,
+      "available": false
+    },
+    {
+      "language": "ar",
+      "selarUrl": null,
+      "price": {
+        "NGN": null,
+        "USD": null
+      },
+      "isFree": false,
+      "available": false
+    },
+    {
+      "language": "sw",
+      "selarUrl": null,
+      "price": {
+        "NGN": null,
+        "USD": null
+      },
+      "isFree": false,
+      "available": false
+    }
+  ],
+  "access": "buy",
+  "synopsis": null,
+  "description": null,
+  "published": true
+}

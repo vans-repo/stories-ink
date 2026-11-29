@@ -1,0 +1,100 @@
+/* Self-hosted fonts. Each file declares unicode-range subsets, so the browser
+   only downloads the ranges a page actually uses (Latin Extended covers the
+   Yorùbá, Igbo and Hausa diacritics). All use font-display: swap. */
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/andika/400.css';
+@import '@fontsource/andika/700.css';
+@import '@fontsource-variable/lora/index.css';
+@import '@fontsource-variable/lora/wght-italic.css';
+@import '@fontsource/noto-naskh-arabic/400.css';
+@import '@fontsource/noto-naskh-arabic/700.css';
+
+@import 'tailwindcss';
+
+/* Brand tokens (Stories Ink brand reference). Change colours and fonts here
+   only; every component reads these names. */
+@theme {
+  --color-laterite: #b85c38;
+  /* Laterite #B85C38 with Paper text is 4.22:1, under WCAG AA (4.5:1) for button-size text.
+     So button fills and small links use the deeper shade; true Laterite is for large type and accents. */
+  --color-laterite-dark: #9a4a2b; /* 5.76:1 on Paper */
+  --color-laterite-deeper: #833e24; /* hover / pressed */
+  --color-harmattan: #d9892a;
+  --color-palm: #3a6b4a;
+  --color-palm-dark: #2c5238;
+  --color-paper: #faf6f0;
+  --color-ink: #1c1c1e;
+  --color-ink-soft: #4a4844;
+  --color-calabash: #ede5d8;
+  --color-rc-yellow: #f2b41c;
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif; /* labels, nav, buttons */
+  --font-serif: 'Lora Variable', Georgia, serif; /* display + long-form editorial */
+  --font-read: 'Andika', 'Poppins', sans-serif; /* story excerpts, chant lines */
+  --font-arabic: 'Noto Naskh Arabic', serif; /* Arabic edition labels/text */
+
+  --radius-soft: 0.75rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-balance;
+  }
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--color-palm);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  [lang='ar'],
+  [dir='rtl'] {
+    font-family: var(--font-arabic);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-si {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 font-sans text-sm font-semibold transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-laterite-dark text-paper hover:bg-laterite-deeper;
+}
+@utility btn-secondary {
+  @apply btn border-2 border-palm text-palm hover:bg-palm hover:text-paper;
+}
+
+@layer components {
+  /* Speech-bubble motif: chant lines and R.C's on-page lines. */
+  .bubble {
+    @apply relative rounded-soft bg-calabash px-4 py-3 font-read;
+  }
+  .bubble::after {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    bottom: -0.5rem;
+    border: 0.5rem solid transparent;
+    border-top-color: var(--color-calabash);
+    border-bottom: 0;
+  }
+}

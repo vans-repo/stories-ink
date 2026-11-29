@@ -1,0 +1,3 @@
+# Preview builds: keep search engines out until launch (Phase 5 swaps this).
+User-agent: *
+Disallow: /

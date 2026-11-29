@@ -1,0 +1,86 @@
+---
+import Logo from './Logo.astro';
+import { mainNav, bookingCta } from '../config/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="sticky top-0 z-40 border-b border-calabash bg-paper/95 backdrop-blur">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">
+    Skip to content
+  </a>
+  <div class="container-si flex h-16 items-center justify-between gap-4">
+    <Logo />
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-6 text-sm font-medium">
+        {mainNav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+              class="py-2 text-ink-soft hover:text-laterite aria-[current=page]:text-laterite aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={bookingCta.href} class="btn-primary hidden sm:inline-flex">{bookingCta.label}</a>
+      <button
+        type="button"
+        class="grid size-11 place-items-center rounded-full text-ink hover:bg-calabash lg:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        data-menu-toggle
+      >
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path data-icon-open d="M4 7h16M4 12h16M4 17h16" />
+          <path data-icon-close class="hidden" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" aria-label="Main" class="hidden border-t border-calabash bg-paper lg:hidden" data-menu>
+    <ul class="container-si flex flex-col py-2">
+      {mainNav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={isCurrent(item.href) ? 'page' : undefined}
+            class="block py-3 text-lg font-medium text-ink aria-[current=page]:text-laterite"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li class="pb-3 pt-2">
+        <a href={bookingCta.href} class="btn-primary w-full">{bookingCta.label}</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (toggle && menu) {
+    const set = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      toggle.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+      toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+    };
+    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

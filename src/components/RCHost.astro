@@ -1,0 +1,61 @@
+---
+/**
+ * Every R.C appearance on the site goes through this component, so his role
+ * can be changed in one place once his capacities are settled.
+ *
+ * Rules (brand reference + owner, 29 Nov 2026):
+ * - "R.C" is the house style. Never expand the initials until the full name is confirmed.
+ * - Describe only documented traits: warm, curious, opinionated, gently comic; ankara shirt.
+ * - R.C never appears inside story text. He may introduce or recommend a book.
+ *
+ * Until the R.C photo set arrives, this renders a placeholder disc. Add the
+ * photos to `poses` below (one cut-out per pose) and every page updates.
+ */
+interface Props {
+  pose?: 'welcoming' | 'pointing' | 'reading' | 'laughing' | 'hands-clasped';
+  message?: string;
+  size?: 'sm' | 'md' | 'lg';
+  /** Put the bubble beside (row) or above (stack) R.C. */
+  layout?: 'row' | 'stack';
+  class?: string;
+}
+const { pose = 'welcoming', message, size = 'md', layout = 'row', class: className = '' } = Astro.props;
+
+// pose → image, filled in when the photo set exists. null = placeholder.
+const poses: Record<NonNullable<Props['pose']>, ImageMetadata | null> = {
+  welcoming: null,
+  pointing: null,
+  reading: null,
+  laughing: null,
+  'hands-clasped': null,
+};
+const photo = poses[pose];
+const dims = { sm: 'size-14 text-base', md: 'size-24 text-2xl', lg: 'size-40 text-4xl sm:size-56 sm:text-5xl' }[size];
+---
+<figure
+  class:list={[
+    'flex items-center gap-4',
+    layout === 'stack' ? 'flex-col-reverse items-start' : 'flex-row',
+    className,
+  ]}
+  data-rc-pose={pose}
+>
+  {
+    photo ? (
+      <img src={photo.src} width={photo.width} height={photo.height} alt="R.C, the Stories Ink host" class:list={[dims, 'object-contain']} />
+    ) : (
+      <div
+        class:list={[dims, 'grid shrink-0 place-items-center rounded-full bg-rc-yellow font-serif font-semibold text-ink ring-4 ring-palm/20']}
+        role="img"
+        aria-label="R.C (photo coming soon)"
+      >
+        R.C
+      </div>
+    )
+  }
+  {message && (
+    <figcaption class="bubble max-w-sm text-lg text-ink">
+      {message}
+    </figcaption>
+  )}
+</figure>
