@@ -46,7 +46,7 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - [ ] Domain (storiesink.\*) and email routing → set `SITE_URL` in Vercel
 
 ## Accounts needed for later phases
-- [ ] Vercel project connected to the GitHub repo (Phase 1 deploy)
+- [x] Vercel project connected to the GitHub repo (Phase 1 deploy)
 - [ ] Resend (transactional email), Cloudflare Turnstile (spam), Google Sheet + service account for the enquiry log (Phase 3)
 
 ## Draft copy written in Phase 2 [P]: owner to approve or rewrite
