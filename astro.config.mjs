@@ -14,7 +14,9 @@ export default defineConfig({
   site,
   // Pages stay static; only /api/* routes (prerender = false) run as Vercel functions.
   output: 'static',
-  adapter: vercel(),
+  adapter: vercel({
+    webAnalytics: { enabled: true },
+  }),
   integrations: [sitemap({ filter: (page) => !page.includes('/api/') })],
   vite: { plugins: [tailwindcss()] },
 });
