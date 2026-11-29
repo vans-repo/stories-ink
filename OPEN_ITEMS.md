@@ -39,7 +39,8 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - [x] **R.C photos**: three shots from the Drive's "RC model shots" folder are in use (welcoming, hand on chest, laughing). Cut-outs on a plain background, plus pointing/reading poses, would still help
 - [ ] *Letter of the Day with R.C* YouTube links (→ `src/content/videos/`)
 - [ ] R.C's capacities per facet (host, guide, Studios narrator, Live MC…). **On hold.**
-- [ ] R.C's full name, voice, catchphrases and backstory. **Pending.**
+- [x] R.C's full name: **Wishimilli Rajastanlatu Cyprian Orrevetanege** (gag: the rolled "rr" with a violent head shake)
+- [ ] R.C's voice, catchphrases and backstory. **Pending.**
 - [ ] **Final logo** (likely with R.C's face). **On hold.** It goes in `src/components/Logo.astro`.
 - [ ] Founder story wording for Ahide Adum (Claude drafts, owner approves)
 - [ ] Family/team photos (real, consented)

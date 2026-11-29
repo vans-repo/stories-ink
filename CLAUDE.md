@@ -39,7 +39,7 @@ Add `src/content/stories/<slug>.json`. The slug becomes `/stories/<slug>`. Requi
 **Parent promise:** "Stories your child will want to return to — stories that make them feel, sing, respond, and belong."
 
 **R.C** (the puppet, the face of the whole brand):
-- House style is "R.C". Never expand the initials; the full name is pending.
+- House style is "R.C". His full name (confirmed 29 Nov 2026) is **Wishimilli Rajastanlatu Cyprian Orrevetanege**; R.C comes from Rajastanlatu Cyprian. Spell it exactly; use it sparingly (e.g. when introducing him). The gag: the "rr" in Orrevetanege is rolled comically long while he shakes his head violently ("O-rrrrrrr-evetanege"). That's for performance; on the page, don't script it unless the owner approves the wording.
 - Describe only documented traits: warm, curious, opinionated, gently comic; golden-yellow puppet in an ankara shirt; host of *Letter of the Day with R.C*.
 - Don't invent his voice, catchphrases, age or backstory, and don't put lines in his mouth that the owner hasn't approved.
 - He appears across every section as host/guide. He may introduce or recommend a book ("R.C's pick") and appears in a book's end sections. **He is never a character inside story text.**
