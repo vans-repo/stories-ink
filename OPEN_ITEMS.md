@@ -60,7 +60,7 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - [ ] **Resend:** verified domain, API key, from address, team email (§2). Needs the domain decided first.
 - [ ] **Cloudflare Turnstile:** site key + secret key (§3)
 - [ ] **Google Sheet** + service account (§4)
-- [ ] Enable **Vercel Analytics** (§5)
+- [x] **Vercel Analytics** enabled (29 Nov 2026)
 - [ ] Lami PDF hosted at a stable link for Kit Email 1
 
 ## Draft copy written in Phase 2 [P]: owner to approve or rewrite
@@ -86,7 +86,7 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 
 ## Launch switches
 - [ ] Set `ALLOW_INDEXING=true` in Vercel (Production only) at launch, so search engines may index the site and robots.txt lists the sitemap
-- [ ] Enable Vercel Analytics (otherwise its script 404s quietly)
+- [x] Vercel Analytics enabled
 
 ## Decisions made during the build (for the owner to see)
 - **Email consent:** sign-ups go to Kit as confirmed subscribers after ticking an explicit consent box (no "confirm your email" step), the same way Kit's own WordPress plugin works. The free story arrives as the first email of the welcome sequence. Revisit with the NDPA legal review in Phase 4.
