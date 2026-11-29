@@ -1,8 +1,103 @@
 ---
-// Phase 1 placeholder. Built out in a later phase (see the roadmap).
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+// DRAFT for review against the Nigeria Data Protection Act 2023 (NDPA) before launch.
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../config/site';
+const email = site.contactEmail!;
 ---
-<BaseLayout title="Privacy" noindex>
-  <PageIntro eyebrow="Legal" title="Privacy policy" lede="A draft is prepared in Phase 4 and reviewed before launch." />
-</BaseLayout>
+<LegalPage title="Privacy policy" description="How Stories Ink collects, uses and protects personal information, and your rights under the Nigeria Data Protection Act 2023.">
+  <p>
+    Stories Ink is a family-built storytelling house based in Nigeria. This policy explains what personal information we
+    collect through this website, why, who helps us handle it, and the choices and rights you have. We keep it short and
+    we collect as little as we can.
+  </p>
+
+  <h2>Who we are</h2>
+  <p>
+    Stories Ink is responsible for the personal information described here. You can reach us at
+    <a href={`mailto:${email}`}>{email}</a>{site.whatsappNumber && <> or on WhatsApp at +{site.whatsappNumber}</>}.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    This website is for parents, carers, teachers and organisations. We don't create accounts for children and we don't
+    knowingly collect personal information from children. None of our forms ask for a child's name, age or photo. If you
+    think a child has sent us their details, please tell us and we'll delete them.
+  </p>
+  <p>
+    At live storytelling events, we only photograph or film children with written consent from a parent, guardian or the
+    organising school or group, and we only publish what that consent covers.
+  </p>
+
+  <h2>What we collect and why</h2>
+  <h3>Booking and partnership enquiries</h3>
+  <p>
+    When you send an enquiry we collect your name, email, phone number (if you give it), your organisation and the event
+    details you share. We use them only to reply, arrange the event and keep a record of our conversations. We rely on
+    your request, and on the steps needed before agreeing a booking with you.
+  </p>
+  <h3>Email sign-ups and the free story</h3>
+  <p>
+    When you sign up we collect your email address and, if you choose, your first name. We use them to send you the free
+    story and occasional emails about new stories and events. We rely on your consent, which you can withdraw at any time
+    with the unsubscribe link in every email.
+  </p>
+  <h3>Messages on WhatsApp</h3>
+  <p>If you message us on WhatsApp, we see your phone number, name and messages so we can reply.</p>
+  <h3>Purchases</h3>
+  <p>
+    Our books are sold through Selar. Selar takes your payment and handles your card or bank details; we never see them.
+    Selar shares your name and email with us so we can deliver your order and help if something goes wrong.
+  </p>
+  <h3>Visiting the website</h3>
+  <p>
+    We count visits with Vercel Web Analytics, which doesn't use cookies and doesn't identify you. Our forms use
+    Cloudflare Turnstile to keep out spam; it checks signals from your browser and may set a cookie needed for that
+    security check. We don't use advertising or tracking cookies.
+  </p>
+
+  <h2>Who helps us</h2>
+  <p>We use a small number of trusted services to run the website. They handle information on our behalf, and we never sell it.</p>
+  <ul>
+    <li><strong>Vercel</strong>: hosts the website and counts visits</li>
+    <li><strong>Cloudflare</strong>: spam protection on forms (Turnstile)</li>
+    <li><strong>Resend</strong>: sends emails about your enquiry</li>
+    <li><strong>Google</strong>: stores our enquiry records</li>
+    <li><strong>Kit</strong>: manages our email list</li>
+    <li><strong>Selar</strong>: sells and delivers our books</li>
+    <li><strong>WhatsApp (Meta)</strong>: if you message us there</li>
+  </ul>
+  <p>
+    Some of these services store information outside Nigeria. Where that happens, we rely on the safeguards the NDPA
+    allows for international transfers, such as the provider's contractual commitments to protect your information.
+  </p>
+
+  <h2>How long we keep it</h2>
+  <p>
+    We keep enquiry records for as long as we need them to respond, deliver an event and keep proper business records,
+    and then delete them. We keep your email sign-up until you unsubscribe.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>Under the Nigeria Data Protection Act 2023 you can ask us to:</p>
+  <ul>
+    <li>tell you what personal information we hold about you and give you a copy</li>
+    <li>correct anything that's wrong</li>
+    <li>delete your information</li>
+    <li>stop or limit how we use it, or object to a use</li>
+    <li>send your information to you or another organisation in a usable format</li>
+    <li>stop sending you emails (you can also use the unsubscribe link)</li>
+  </ul>
+  <p>
+    Write to us at <a href={`mailto:${email}`}>{email}</a> and we'll respond as quickly as we can. If you're not happy
+    with how we've handled your information, you can complain to the Nigeria Data Protection Commission.
+  </p>
+
+  <h2>Keeping it safe</h2>
+  <p>
+    We limit who can see personal information, use services with strong security, and send everything between your
+    browser and our website over an encrypted connection.
+  </p>
+
+  <h2>Changes</h2>
+  <p>If we change this policy, we'll update this page and the date at the top.</p>
+</LegalPage>

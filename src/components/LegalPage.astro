@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <article class="container-si py-14 sm:py-20">
+    <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-palm">Legal</p>
+    <h1 class="text-4xl sm:text-5xl">{title}</h1>
+    <p class="mt-3 text-sm text-ink-soft">Last updated {site.legalUpdated}</p>
+    {!site.legalReviewed && (
+      <p class="mt-6 max-w-2xl rounded-soft bg-calabash px-4 py-3 text-sm">
+        This page is a draft and is being reviewed. If you have a question about it, write to us at
+        {' '}<a class="font-semibold text-laterite-dark underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+      </p>
+    )}
+    <div class="prose-si mt-10"><slot /></div>
+  </article>
+</BaseLayout>

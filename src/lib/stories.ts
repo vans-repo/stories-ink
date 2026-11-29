@@ -72,6 +72,6 @@ export function relatedStories(current: Story, all: Story[], limit = 3): Story[]
 export const bandCover: Record<AgeBand, string> = {
   '0-3': 'bg-rc-yellow text-ink',
   '4-5': 'bg-harmattan text-ink',
-  '6-8': 'bg-laterite text-paper',
+  '6-8': 'bg-laterite-dark text-paper',
   '9-12': 'bg-palm text-paper',
 };

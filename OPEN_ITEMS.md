@@ -38,12 +38,13 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - [ ] Family/team photos (real, consented)
 
 ## Channels → `src/config/site.ts`
-- [ ] WhatsApp **business** number (verified) and WhatsApp Channel URL
-- [ ] Contact email address
-- [ ] Instagram URL (verify @wearestoriesink) and YouTube channel URL
+- [x] WhatsApp number: +234 805 851 7362
+- [ ] WhatsApp Channel URL (optional)
+- [x] Contact email: wearestoriesinc@gmail.com (**please double-check the spelling: "storiesinc" with a c**)
+- [x] Instagram @wearestoriesink · YouTube @storiesink
 - [ ] Selar store URL
 - [x] Email provider: **Kit** (existing account). Setup steps and copy are in `docs/PHASE3_SETUP.md`
-- [ ] Domain (storiesink.\*) and email routing → set `SITE_URL` in Vercel
+- [ ] Domain (storiesink.\*) and email routing → set `SITE_URL` in Vercel (until then Vercel's production address is used automatically)
 
 ## Accounts needed for later phases
 - [x] Vercel project connected to the GitHub repo (Phase 1 deploy)
@@ -66,7 +67,18 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - Kit emails: free-story welcome sequence (3 emails) and newsletter welcome (1 email) → `docs/PHASE3_SETUP.md`
 - Resend emails: booking and partnership acknowledgements and team notifications → `src/lib/server/emails.ts`
 - Form labels, the "isn't booked yet" lines and the thank-you pages
-- **Reply timeframe:** the acknowledgement emails promise a reply but no timeframe. Add one (e.g. "within two working days")?
+- [x] Reply timeframe: "within two days" (in the booking and partnership acknowledgement emails)
+
+## Legal (Phase 4) → `src/pages/privacy.astro`, `terms.astro`, `digital-purchases.astro`
+- [ ] **Review all three pages against the NDPA 2023** (ideally a lawyer), then set `legalReviewed: true` in `src/config/site.ts` to remove the draft notice
+- [ ] Refund policy for e-books (the page currently says "contact us and we'll put it right", with no refund promise)
+- [ ] Classroom / group use of e-books: allowed, or by arrangement? (currently "get in touch")
+- [ ] How long enquiry records are kept (currently "as long as needed, then deleted")
+- [ ] Booking deposit and cancellation terms (Terms says they are set out when a booking is confirmed)
+
+## Launch switches
+- [ ] Set `ALLOW_INDEXING=true` in Vercel (Production only) at launch, so search engines may index the site and robots.txt lists the sitemap
+- [ ] Enable Vercel Analytics (otherwise its script 404s quietly)
 
 ## Decisions made during the build (for the owner to see)
 - **Email consent:** sign-ups go to Kit as confirmed subscribers after ticking an explicit consent box (no "confirm your email" step), the same way Kit's own WordPress plugin works. The free story arrives as the first email of the welcome sequence. Revisit with the NDPA legal review in Phase 4.

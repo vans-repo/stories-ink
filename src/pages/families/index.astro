@@ -25,8 +25,7 @@ const emailFree = free.find((s) => s.data.access === 'free-email');
   {free.length > 0 && (
     <section id="free-story" class="scroll-mt-20 bg-calabash py-16 sm:py-20">
       <div class="container-si grid gap-10 md:grid-cols-[minmax(0,300px)_1fr]">
-        <div class="mx-auto w-full max-w-xs md:max-w-none">{free.slice(0, 1).map((s) => <StoryCard story={s} />)}</div>
-        <div class="max-w-xl">
+        <div class="max-w-xl md:order-last">
           <h2 class="text-3xl sm:text-4xl">Start with a free story.</h2>
           {emailFree && (
             <>
@@ -42,6 +41,7 @@ const emailFree = free.find((s) => s.data.access === 'free-email');
             </>
           )}
         </div>
+        <div class="mx-auto w-full max-w-xs md:order-first md:max-w-none">{free.slice(0, 1).map((s) => <StoryCard story={s} />)}</div>
       </div>
     </section>
   )}

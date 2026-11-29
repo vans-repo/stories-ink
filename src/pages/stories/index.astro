@@ -40,7 +40,7 @@ const groups = [
 
   <section class="container-si" aria-label="Story library">
     {groups.length > 0 && (
-      <div class="mb-10 space-y-4 rounded-soft bg-calabash p-4 sm:p-5" data-filters hidden>
+      <div class="mb-10 hidden space-y-4 rounded-soft bg-calabash p-4 sm:p-5 [.js_&]:block" data-filters>
         {groups.map((g) => (
           <fieldset class="flex flex-wrap items-center gap-2">
             <legend class="float-left mr-2 w-20 text-sm font-semibold text-ink-soft">{g.label}</legend>
@@ -64,6 +64,7 @@ const groups = [
       </div>
     )}
 
+    <h2 class="sr-only">All stories</h2>
     <div class="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3" data-grid>
       {stories.map((story) => <StoryCard story={story} />)}
     </div>
@@ -97,7 +98,6 @@ const groups = [
   // Progressive enhancement: without JS every story is simply listed.
   const panel = document.querySelector<HTMLElement>('[data-filters]');
   if (panel) {
-    panel.hidden = false;
     const cards = [...document.querySelectorAll<HTMLElement>('[data-story-card]')];
     const empty = document.querySelector<HTMLElement>('[data-empty]')!;
     const count = panel.querySelector<HTMLElement>('[data-count]')!;

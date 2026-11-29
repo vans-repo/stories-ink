@@ -98,3 +98,27 @@
     border-bottom: 0;
   }
 }
+
+/* Long-form legal / editorial text. */
+.prose-si {
+  @apply max-w-2xl text-base leading-relaxed text-ink-soft;
+}
+.prose-si h2 {
+  @apply mt-12 mb-3 text-2xl text-ink;
+}
+.prose-si h3 {
+  @apply mt-6 mb-2 font-sans text-base font-semibold text-ink;
+}
+.prose-si p,
+.prose-si ul {
+  @apply mb-4;
+}
+.prose-si ul {
+  @apply list-disc space-y-1 pl-6;
+}
+.prose-si a {
+  @apply font-medium text-laterite-dark underline underline-offset-2;
+}
+.prose-si strong {
+  @apply text-ink;
+}

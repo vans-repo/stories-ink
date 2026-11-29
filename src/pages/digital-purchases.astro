@@ -1,8 +1,49 @@
 ---
-// Phase 1 placeholder. Built out in a later phase (see the roadmap).
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+// DRAFT for review before launch. Refund policy and group/classroom licence are [C] (see OPEN_ITEMS.md).
+import LegalPage from '../components/LegalPage.astro';
+import { site, whatsappLink } from '../config/site';
+const email = site.contactEmail!;
+const wa = whatsappLink('Hello Stories Ink! I need help with a book I bought.');
 ---
-<BaseLayout title="Digital purchases" noindex>
-  <PageIntro eyebrow="Legal" title="Digital purchases" lede="A draft is prepared in Phase 4 and reviewed before launch." />
-</BaseLayout>
+<LegalPage title="Digital purchases" description="How buying a Stories Ink e-book works: payment through Selar, delivery, how you may use your book, and getting help.">
+  <h2>Where you buy</h2>
+  <p>
+    Our e-books are sold through Selar. Selar takes your payment, shows prices in naira and US dollars, and sends you
+    your book. Your payment details go to Selar, never to us.
+  </p>
+
+  <h2>What you get</h2>
+  <p>
+    Each purchase is one edition of a book in one language, as a digital file. Each language is its own complete book,
+    so check the language before you buy.
+  </p>
+
+  <h2>Getting your book</h2>
+  <p>
+    After paying you'll get a download link from Selar on screen and by email. Keep that email, because you can use it
+    to download your book again. If it hasn't arrived, check your spam or promotions folder.
+  </p>
+
+  <h2>How you may use it</h2>
+  <p>
+    Your book is for you and your household to read, print for yourselves, and read aloud together. Please don't share
+    the file, upload it anywhere or sell it. If you'd like to use our books with a class, group or organisation, please
+    get in touch and we'll gladly talk about it.
+  </p>
+
+  <h2>If something's wrong</h2>
+  <p>
+    If a file won't open, the wrong edition arrived, or anything else isn't right, contact us with your Selar order
+    details and we'll put it right.
+  </p>
+  <ul>
+    <li>Email: <a href={`mailto:${email}`}>{email}</a></li>
+    {wa && <li>WhatsApp: <a href={wa} rel="noopener">message us</a></li>}
+  </ul>
+
+  <h2>Free stories</h2>
+  <p>
+    When a story is free, we ask only for your email address to send it to you. See our <a href="/privacy">privacy
+    policy</a> for how we look after it.
+  </p>
+</LegalPage>

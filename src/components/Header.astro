@@ -18,7 +18,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
             <a
               href={item.href}
               aria-current={isCurrent(item.href) ? 'page' : undefined}
-              class="py-2 text-ink-soft hover:text-laterite aria-[current=page]:text-laterite aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+              class="py-2 text-ink-soft hover:text-laterite-dark aria-[current=page]:text-laterite-dark aria-[current=page]:underline aria-[current=page]:underline-offset-8"
             >
               {item.label}
             </a>
@@ -52,7 +52,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
           <a
             href={item.href}
             aria-current={isCurrent(item.href) ? 'page' : undefined}
-            class="block py-3 text-lg font-medium text-ink aria-[current=page]:text-laterite"
+            class="block py-3 text-lg font-medium text-ink aria-[current=page]:text-laterite-dark"
           >
             {item.label}
           </a>

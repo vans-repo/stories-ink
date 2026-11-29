@@ -1,8 +1,56 @@
 ---
-// Phase 1 placeholder. Built out in a later phase (see the roadmap).
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
+// DRAFT for review before launch.
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../config/site';
+const email = site.contactEmail!;
 ---
-<BaseLayout title="Terms" noindex>
-  <PageIntro eyebrow="Legal" title="Terms of use" lede="A draft is prepared in Phase 4 and reviewed before launch." />
-</BaseLayout>
+<LegalPage title="Terms of use" description="The terms for using the Stories Ink website, our stories and our booking enquiries.">
+  <p>These terms cover your use of the Stories Ink website. By using the site, you agree to them.</p>
+
+  <h2>Our stories</h2>
+  <p>
+    The stories, illustrations, audio, video and other material on this website belong to Stories Ink, or are used with
+    permission. You're welcome to read, watch and share links to them. Please don't copy, republish, translate, sell or
+    adapt them without our written permission. Folklore characters belong to the communities whose tales they come from;
+    our retellings and artwork are our own.
+  </p>
+
+  <h2>Booking enquiries</h2>
+  <p>
+    Sending a booking enquiry doesn't create a booking. A booking is confirmed only when we've agreed the details, date and
+    price with you in writing. Any deposit, payment and cancellation terms will be set out when we confirm.
+  </p>
+
+  <h2>Buying our books</h2>
+  <p>
+    Our books are sold through Selar. Your purchase is also covered by Selar's own terms, and by our
+    <a href="/digital-purchases">digital purchases</a> page.
+  </p>
+
+  <h2>Links to other sites</h2>
+  <p>
+    We link to services such as Selar, YouTube, Instagram and WhatsApp. They have their own terms and privacy policies,
+    and we're not responsible for their content.
+  </p>
+
+  <h2>Using the site</h2>
+  <p>
+    We work to keep the site accurate and available, but we can't promise it will always be uninterrupted or error-free.
+    Please don't misuse it, for example by trying to break its security or sending spam through our forms.
+  </p>
+
+  <h2>Our responsibility</h2>
+  <p>
+    Nothing in these terms limits any rights you have under the law. Beyond that, we aren't responsible for losses that
+    weren't a foreseeable result of our using the site or of our breaking these terms.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of the Federal Republic of Nigeria.</p>
+
+  <h2>Changes and questions</h2>
+  <p>
+    If we change these terms, we'll update this page and the date at the top. Questions? Write to
+    <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+</LegalPage>

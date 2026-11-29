@@ -29,7 +29,7 @@ export function bookingAck(name: string, ref: string, rows: Row[]) {
     subject: `We've received your Stories Ink Live enquiry (${ref})`,
     html: wrap(`<p>Hello ${n},</p>
 <p>Thank you for thinking of Stories Ink Live. Your enquiry has reached us.</p>
-<p><strong>Your date isn't booked yet.</strong> We'll read what you've shared, check our availability and come back to you with the details and a clear quote. Your booking is confirmed once we've both agreed.</p>
+<p><strong>Your date isn't booked yet.</strong> We'll read what you've shared, check our availability and come back to you within two days with the details and a clear quote. Your booking is confirmed once we've both agreed.</p>
 <p>Here's what you sent us:</p>${table(rows)}
 <p>If anything changes in the meantime, just reply to this email.</p>
 <p>Until then, there's a story waiting.<br>The Stories Ink family</p>
@@ -38,7 +38,7 @@ export function bookingAck(name: string, ref: string, rows: Row[]) {
 
 Thank you for thinking of Stories Ink Live. Your enquiry has reached us.
 
-Your date isn't booked yet. We'll read what you've shared, check our availability and come back to you with the details and a clear quote. Your booking is confirmed once we've both agreed.
+Your date isn't booked yet. We'll read what you've shared, check our availability and come back to you within two days with the details and a clear quote. Your booking is confirmed once we've both agreed.
 
 Here's what you sent us:
 ${textTable(rows)}
@@ -67,14 +67,14 @@ export function partnershipAck(name: string, ref: string, rows: Row[]) {
   return {
     subject: `Thank you for reaching out to Stories Ink (${ref})`,
     html: wrap(`<p>Hello ${n},</p>
-<p>Thank you for wanting to build something with Stories Ink. Your message has reached us, and we'll be in touch to talk it through.</p>
+<p>Thank you for wanting to build something with Stories Ink. Your message has reached us, and we'll be in touch within two days to talk it through.</p>
 <p>Here's what you shared:</p>${table(rows)}
 <p>If there's anything you'd like to add, just reply to this email.</p>
 <p>Warmly,<br>The Stories Ink family</p>
 <p style="font-size:13px;color:#4A4844">Reference: ${escapeHtml(ref)}</p>`),
     text: `Hello ${firstName(name)},
 
-Thank you for wanting to build something with Stories Ink. Your message has reached us, and we'll be in touch to talk it through.
+Thank you for wanting to build something with Stories Ink. Your message has reached us, and we'll be in touch within two days to talk it through.
 
 Here's what you shared:
 ${textTable(rows)}

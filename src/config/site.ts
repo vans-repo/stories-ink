@@ -10,15 +10,18 @@ export const site = {
     'Stories your child will want to return to — stories that make them feel, sing, respond, and belong.',
   pillars: ['Gather', 'Feel', 'Participate', 'Return', 'Belong'] as const,
   founder: 'Ahide Adum',
+  /** Flip to true once Privacy, Terms and Digital purchases have been reviewed (NDPA 2023). Hides the draft notice. */
+  legalReviewed: false,
+  legalUpdated: '29 November 2026',
 
-  contactEmail: null as string | null, // [C]
+  contactEmail: 'wearestoriesinc@gmail.com' as string | null,
   /** International format, digits only, e.g. "234XXXXXXXXXX". Verified business number only. */
-  whatsappNumber: null as string | null, // [C]
+  whatsappNumber: '2348058517362' as string | null,
   whatsappChannelUrl: null as string | null, // [C]
   selarStoreUrl: null as string | null, // [C]
   social: {
-    instagram: null as string | null, // [C] @wearestoriesink to be verified
-    youtube: null as string | null, // [C]
+    instagram: 'https://www.instagram.com/wearestoriesink/' as string | null,
+    youtube: 'https://www.youtube.com/@storiesink' as string | null,
   },
   // Email list: Kit. API key and form IDs are server-side env vars (see .env.example).
 } as const;

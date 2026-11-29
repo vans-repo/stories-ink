@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StoryCover from '../../components/StoryCover.astro';
@@ -9,6 +9,7 @@ import LiteYouTube from '../../components/LiteYouTube.astro';
 import {
   getStories, ageLabel, topicLabel, languageOf, editionState, formatPrice, relatedStories, isFreeStory, type Story,
 } from '../../lib/stories';
+import { breadcrumbLd, orgId } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const all = await getStories();
@@ -23,8 +24,35 @@ const formatLabels: Record<string, string> = { ebook: 'E-book', print: 'Print', 
 const hasTaste = data.previewImages.length > 0 || (video && video.data.published);
 const editions = data.editions.map((e) => ({ e, lang: languageOf(e.language), state: editionState(e), price: formatPrice(e) }));
 const anyAvailable = editions.some((x) => x.state.kind !== 'soon');
+
+// SEO: the book's cover as its share image, and Book structured data with verified offers only.
+const og = data.cover ? (await getImage({ src: data.cover, width: 1200, format: 'jpg' })).src : undefined;
+const [minAge, maxAge] = data.ageBand.split('-').map(Number);
+const base = Astro.site!;
+const offers = editions
+  .filter((x) => x.state.kind === 'buy')
+  .flatMap(({ e }) => [
+    ...(e.price.NGN != null ? [{ price: e.price.NGN, priceCurrency: 'NGN' }] : []),
+    ...(e.price.USD != null ? [{ price: e.price.USD, priceCurrency: 'USD' }] : []),
+  ].map((p) => ({ '@type': 'Offer', ...p, url: e.selarUrl, availability: 'https://schema.org/InStock' })));
+const bookLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: data.title,
+  url: new URL(`/stories/${story.id}`, base).toString(),
+  ...(data.synopsis ? { description: data.synopsis } : {}),
+  ...(og ? { image: new URL(og, base).toString() } : {}),
+  inLanguage: data.editions.map((e) => e.language),
+  bookFormat: 'https://schema.org/EBook',
+  audience: { '@type': 'PeopleAudience', suggestedMinAge: minAge, suggestedMaxAge: maxAge },
+  genre: data.topics.map(topicLabel),
+  publisher: { '@id': orgId(base) },
+  ...(free ? { isAccessibleForFree: true } : {}),
+  ...(offers.length ? { offers } : {}),
+};
+const crumbs = breadcrumbLd(base, [{ name: 'Stories', path: '/stories' }, { name: data.title, path: `/stories/${story.id}` }]);
 ---
-<BaseLayout title={data.title} description={data.synopsis ?? `${data.title}: a Stories Ink story for ${ageLabel(data.ageBand).toLowerCase()}.`}>
+<BaseLayout title={data.title} ogType="book" ogImage={og} ogImageAlt={data.coverAlt ?? `Cover of ${data.title}`} jsonLd={[bookLd, crumbs]} description={data.synopsis ?? `${data.title}: a Stories Ink story for ${ageLabel(data.ageBand).toLowerCase()}.`}>
   <nav aria-label="Breadcrumb" class="container-si pt-6 text-sm text-ink-soft">
     <a href="/stories" class="underline underline-offset-4 hover:text-laterite-dark">Stories</a>
     <span aria-hidden="true"> / </span>

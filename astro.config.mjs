@@ -4,9 +4,11 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 
-// The final domain is still to be confirmed (see OPEN_ITEMS.md).
-// Set SITE_URL in Vercel once it is known.
-const site = process.env.SITE_URL ?? 'https://stories-ink.vercel.app';
+// The final domain is still to be confirmed (see OPEN_ITEMS.md). Set SITE_URL in
+// Vercel once it is known; until then Vercel's own production address is used.
+const site =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:4321');
 
 export default defineConfig({
   site,
