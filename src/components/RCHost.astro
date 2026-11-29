@@ -8,13 +8,19 @@
  * - Describe only documented traits: warm, curious, opinionated, gently comic; ankara shirt.
  * - R.C never appears inside story text. He may introduce or recommend a book.
  *
- * Photos come from the "RC model shots" folder in the Stories Ink Drive. To add
- * or swap a pose, drop a 4:5 crop in src/assets/rc/ and map it in `poses`.
+ * Photos come from the "RC model shots" folder in the Stories Ink Drive, with the
+ * backdrop removed and a warm colour grade (src/assets/rc/*-cutout.png for full
+ * body, *-head.png for head-and-shoulders). R.C "pops out" of a Laterite frame:
+ * his hat breaks over the top edge. To add a pose, add both crops and map them below.
  */
 import { Picture } from 'astro:assets';
-import welcoming from '../assets/rc/rc-welcoming.jpg';
-import handOnChest from '../assets/rc/rc-hand-on-chest.jpg';
-import laughing from '../assets/rc/rc-laughing.jpg';
+import welcomingFull from '../assets/rc/rc-welcoming-cutout.png';
+import welcomingHead from '../assets/rc/rc-welcoming-head.png';
+import chestFull from '../assets/rc/rc-hand-on-chest-cutout.png';
+import chestHead from '../assets/rc/rc-hand-on-chest-head.png';
+import laughingFull from '../assets/rc/rc-laughing-cutout.png';
+import laughingHead from '../assets/rc/rc-laughing-head.png';
+
 interface Props {
   pose?: 'welcoming' | 'pointing' | 'reading' | 'laughing' | 'hands-clasped';
   message?: string;
@@ -27,57 +33,68 @@ interface Props {
 }
 const { pose = 'welcoming', message, size = 'md', layout = 'row', eager = false, class: className = '' } = Astro.props;
 
-// pose → photo. null = placeholder disc (for poses not yet photographed).
-const poses: Record<NonNullable<Props['pose']>, ImageMetadata | null> = {
+type Shot = { full: ImageMetadata; head: ImageMetadata };
+const welcoming: Shot = { full: welcomingFull, head: welcomingHead };
+const chest: Shot = { full: chestFull, head: chestHead };
+const laughing: Shot = { full: laughingFull, head: laughingHead };
+const poses: Record<NonNullable<Props['pose']>, Shot> = {
   welcoming,
   pointing: welcoming,
-  reading: handOnChest,
+  reading: chest,
   laughing,
-  'hands-clasped': handOnChest,
+  'hands-clasped': chest,
 };
-const photo = poses[pose];
+const shot = poses[pose];
+const big = size === 'lg';
+const img = big ? shot.full : shot.head;
 const alt = 'R.C, the Stories Ink puppet, in a hat, glasses and a green ankara shirt';
-// Large: a portrait card. Small and medium: a round crop of his face.
-const dims = { sm: 'size-14 text-base', md: 'size-24 text-2xl', lg: 'size-40 text-4xl sm:size-56 sm:text-5xl' }[size];
-const frame =
-  size === 'lg'
-    ? 'w-48 sm:w-64 aspect-[4/5] rounded-soft shadow-[0_18px_40px_-18px_rgb(28_28_30/0.5)]'
-    : `${dims} rounded-full ring-4 ring-rc-yellow/60`;
+
+// Box: the frame sits at the bottom; the space above it is where R.C's hat pops out.
+const box = { sm: 'w-14 aspect-[4/5]', md: 'w-24 aspect-[4/5]', lg: 'w-52 sm:w-72 aspect-[3/4]' }[size];
+// Frame shape: a portrait card for large, a circle for small/medium.
+const frame = big ? 'top-[24%] rounded-soft border-[6px]' : 'top-auto aspect-square rounded-full border-[3px]';
+// The photo is clipped to the frame's bottom edge and sides, but not its top.
+const clip = big ? 'inset-x-[6px] bottom-[6px] top-0 rounded-b-[0.6rem]' : 'inset-x-[3px] bottom-[3px] top-0 rounded-b-[999px]';
+const widths = big ? [240, 360, 480, 640] : [80, 120, 160, 240];
+const sizes = big ? '(min-width: 640px) 288px, 208px' : size === 'md' ? '96px' : '56px';
 ---
 <figure
-  class:list={[
-    'flex items-center gap-4',
-    layout === 'stack' ? 'flex-col-reverse items-start' : 'flex-row',
-    className,
-  ]}
+  class:list={['flex items-center gap-4', layout === 'stack' ? 'flex-col-reverse items-start' : 'flex-row', className]}
   data-rc-pose={pose}
 >
-  {
-    photo ? (
+  <div class:list={['relative shrink-0', box]}>
+    <div
+      class:list={['rc-frame absolute inset-x-0 bottom-0 border-paper', frame]}
+      aria-hidden="true"
+    ></div>
+    <div class:list={['absolute overflow-hidden', clip]}>
       <Picture
-        src={photo}
+        src={img}
         alt={alt}
-        widths={size === 'lg' ? [256, 384, 512] : [96, 160, 224]}
-        sizes={size === 'lg' ? '(min-width: 640px) 256px, 192px' : size === 'md' ? '96px' : '56px'}
+        widths={widths}
+        sizes={sizes}
         formats={['avif', 'webp']}
         loading={eager ? 'eager' : 'lazy'}
         fetchpriority={eager ? 'high' : undefined}
-        pictureAttributes={{ class: `block shrink-0 overflow-hidden ${frame}` }}
-        class:list={['size-full object-cover', size === 'lg' ? 'object-center' : 'object-[50%_18%] scale-150']}
+        pictureAttributes={{ class: 'block size-full' }}
+        class="rc-cutout size-full object-contain object-bottom"
       />
-    ) : (
-      <div
-        class:list={[dims, 'grid shrink-0 place-items-center rounded-full bg-rc-yellow font-serif font-semibold text-ink ring-4 ring-palm/20']}
-        role="img"
-        aria-label="R.C (photo coming soon)"
-      >
-        R.C
-      </div>
-    )
-  }
+    </div>
+  </div>
   {message && (
     <figcaption class="bubble max-w-sm text-lg text-ink">
       {message}
     </figcaption>
   )}
 </figure>
+
+<style>
+  .rc-frame {
+    background:
+      radial-gradient(120% 90% at 50% 15%, color-mix(in oklab, var(--color-harmattan) 55%, var(--color-laterite)) 0%, var(--color-laterite) 55%, var(--color-laterite-dark) 100%);
+    box-shadow: 0 18px 40px -18px rgb(28 28 30 / 0.55);
+  }
+  .rc-cutout {
+    filter: drop-shadow(0 10px 12px rgb(28 28 30 / 0.35));
+  }
+</style>
