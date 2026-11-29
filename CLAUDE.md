@@ -6,7 +6,8 @@ Stack: Astro 5 (static) + TypeScript + Tailwind CSS 4, hosted on Vercel. Content
 
 ## Commands
 - `npm run dev`: local dev server
-- `npm run build`: type-check, validate content and build to `dist/`. Must pass before every commit.
+- `npm run build`: type-check, validate content, build, then add security headers to the Vercel output (`scripts/add-security-headers.mjs`). Must pass before every commit. Vercel's Build Command must be `npm run build`.
+- Launch steps: `docs/LAUNCH_CHECKLIST.md`.
 
 ## Where things live
 - Brand tokens (colours, fonts): `src/styles/global.css` (`@theme`). Don't hard-code hex values in components.

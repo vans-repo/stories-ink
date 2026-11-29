@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RCHost from '../components/RCHost.astro';
+import { bookingCta } from '../config/site';
+---
+<BaseLayout title="Page not found" noindex>
+  <section class="container-si grid items-center gap-10 py-16 sm:py-24 md:grid-cols-[1fr_auto]">
+    <div>
+      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-palm">Page not found</p>
+      <h1 class="text-4xl leading-tight sm:text-5xl">This page has wandered off.</h1>
+      <p class="mt-5 max-w-xl text-lg text-ink-soft">
+        It may have moved, or the link may have a small typo. There are plenty of stories this way.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/stories" class="btn-primary">Explore Stories</a>
+        <a href="/" class="btn-secondary">Go to the home page</a>
+        <a href={bookingCta.href} class="btn-secondary">{bookingCta.label}</a>
+      </div>
+    </div>
+    <RCHost pose="hands-clasped" size="lg" eager />
+  </section>
+</BaseLayout>
