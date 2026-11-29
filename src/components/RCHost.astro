@@ -8,29 +8,41 @@
  * - Describe only documented traits: warm, curious, opinionated, gently comic; ankara shirt.
  * - R.C never appears inside story text. He may introduce or recommend a book.
  *
- * Until the R.C photo set arrives, this renders a placeholder disc. Add the
- * photos to `poses` below (one cut-out per pose) and every page updates.
+ * Photos come from the "RC model shots" folder in the Stories Ink Drive. To add
+ * or swap a pose, drop a 4:5 crop in src/assets/rc/ and map it in `poses`.
  */
+import { Picture } from 'astro:assets';
+import welcoming from '../assets/rc/rc-welcoming.jpg';
+import handOnChest from '../assets/rc/rc-hand-on-chest.jpg';
+import laughing from '../assets/rc/rc-laughing.jpg';
 interface Props {
   pose?: 'welcoming' | 'pointing' | 'reading' | 'laughing' | 'hands-clasped';
   message?: string;
   size?: 'sm' | 'md' | 'lg';
   /** Put the bubble beside (row) or above (stack) R.C. */
   layout?: 'row' | 'stack';
+  /** Load immediately (use for the R.C photo at the top of a page). */
+  eager?: boolean;
   class?: string;
 }
-const { pose = 'welcoming', message, size = 'md', layout = 'row', class: className = '' } = Astro.props;
+const { pose = 'welcoming', message, size = 'md', layout = 'row', eager = false, class: className = '' } = Astro.props;
 
-// pose → image, filled in when the photo set exists. null = placeholder.
+// pose → photo. null = placeholder disc (for poses not yet photographed).
 const poses: Record<NonNullable<Props['pose']>, ImageMetadata | null> = {
-  welcoming: null,
-  pointing: null,
-  reading: null,
-  laughing: null,
-  'hands-clasped': null,
+  welcoming,
+  pointing: welcoming,
+  reading: handOnChest,
+  laughing,
+  'hands-clasped': handOnChest,
 };
 const photo = poses[pose];
+const alt = 'R.C, the Stories Ink puppet, in a hat, glasses and a green ankara shirt';
+// Large: a portrait card. Small and medium: a round crop of his face.
 const dims = { sm: 'size-14 text-base', md: 'size-24 text-2xl', lg: 'size-40 text-4xl sm:size-56 sm:text-5xl' }[size];
+const frame =
+  size === 'lg'
+    ? 'w-48 sm:w-64 aspect-[4/5] rounded-soft shadow-[0_18px_40px_-18px_rgb(28_28_30/0.5)]'
+    : `${dims} rounded-full ring-4 ring-rc-yellow/60`;
 ---
 <figure
   class:list={[
@@ -42,7 +54,17 @@ const dims = { sm: 'size-14 text-base', md: 'size-24 text-2xl', lg: 'size-40 tex
 >
   {
     photo ? (
-      <img src={photo.src} width={photo.width} height={photo.height} alt="R.C, the Stories Ink host" class:list={[dims, 'object-contain']} />
+      <Picture
+        src={photo}
+        alt={alt}
+        widths={size === 'lg' ? [256, 384, 512] : [96, 160, 224]}
+        sizes={size === 'lg' ? '(min-width: 640px) 256px, 192px' : size === 'md' ? '96px' : '56px'}
+        formats={['avif', 'webp']}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        pictureAttributes={{ class: `block shrink-0 overflow-hidden ${frame}` }}
+        class:list={['size-full object-cover', size === 'lg' ? 'object-center' : 'object-[50%_18%] scale-150']}
+      />
     ) : (
       <div
         class:list={[dims, 'grid shrink-0 place-items-center rounded-full bg-rc-yellow font-serif font-semibold text-ink ring-4 ring-palm/20']}

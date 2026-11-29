@@ -15,12 +15,12 @@
         "NGN": null,
         "USD": null
       },
-      "isFree": true,
+      "isFree": false,
       "available": false
     }
   ],
-  "access": "free-email",
-  "featured": true,
+  "access": "buy",
+  "featured": false,
   "synopsis": null,
   "description": null,
   "published": true

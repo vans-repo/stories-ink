@@ -5,7 +5,7 @@ export interface Mail {
   subject: string;
   html: string;
   text: string;
-  replyTo?: string;
+  replyTo?: string | string[];
 }
 
 /** Sends via Resend. Returns false (never throws) if not configured or the send fails. */
@@ -24,7 +24,7 @@ export async function sendMail(mail: Mail): Promise<boolean> {
         subject: mail.subject,
         html: mail.html,
         text: mail.text,
-        ...(mail.replyTo ? { reply_to: mail.replyTo } : {}),
+        ...(mail.replyTo && mail.replyTo.length ? { reply_to: mail.replyTo } : {}),
       }),
     });
     if (!res.ok) console.error('[resend] send failed', res.status, await res.text());

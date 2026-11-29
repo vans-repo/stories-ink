@@ -6,11 +6,10 @@ import SignupBlock from '../../components/SignupBlock.astro';
 import FaqList from '../../components/FaqList.astro';
 import SignupForm from '../../components/SignupForm.astro';
 import { site } from '../../config/site';
-import { getStories, isFreeStory } from '../../lib/stories';
+import { getStories } from '../../lib/stories';
 
 const stories = await getStories();
-const free = stories.filter(isFreeStory);
-const emailFree = free.find((s) => s.data.access === 'free-email');
+const emailFree = stories.find((s) => s.data.access === 'free-email');
 ---
 <BaseLayout title="For Families" description="Free stories, read-alongs and story updates for families from Stories Ink.">
   <section class="container-si grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[1.3fr_1fr]">
@@ -19,15 +18,15 @@ const emailFree = free.find((s) => s.data.access === 'free-email');
       <h1 class="text-4xl leading-tight sm:text-5xl">Come find a story.</h1>
       <p class="mt-5 max-w-xl text-lg text-ink-soft">{site.promise}</p>
     </div>
-    <div class="justify-self-center md:justify-self-end"><RCHost pose="welcoming" size="lg" /></div>
+    <div class="justify-self-center md:justify-self-end"><RCHost pose="welcoming" size="lg" eager /></div>
   </section>
 
-  {free.length > 0 && (
+  {(emailFree || site.freeOffer) && (
     <section id="free-story" class="scroll-mt-20 bg-calabash py-16 sm:py-20">
       <div class="container-si grid gap-10 md:grid-cols-[minmax(0,300px)_1fr]">
         <div class="max-w-xl md:order-last">
-          <h2 class="text-3xl sm:text-4xl">Start with a free story.</h2>
-          {emailFree && (
+          <h2 class="text-3xl sm:text-4xl">Start with something free.</h2>
+          {emailFree ? (
             <>
               <p class="mt-4 text-lg text-ink-soft">
                 <em>{emailFree.data.title}</em> is yours free as an e-book. Tell us where to send it and it will arrive in your inbox.
@@ -39,9 +38,24 @@ const emailFree = free.find((s) => s.data.access === 'free-email');
               </ul>
               <div class="mt-8"><SignupForm list="free-story" id="free-story-form" /></div>
             </>
+          ) : site.freeOffer && (
+            <>
+              <p class="mt-4 text-lg text-ink-soft">
+                <strong class="text-ink">{site.freeOffer.title}</strong> is free in our Selar shop. Choose it, check out at ₦0,
+                and it's yours to download.
+              </p>
+              <a href={site.freeOffer.url} rel="noopener" class="btn-primary mt-8" data-track="selar" data-story="free-offer">
+                Get {site.freeOffer.title} free
+              </a>
+              <p class="mt-4 text-sm text-ink-soft">Selar asks for your name and email to send you the download.</p>
+            </>
           )}
         </div>
-        <div class="mx-auto w-full max-w-xs md:order-first md:max-w-none">{free.slice(0, 1).map((s) => <StoryCard story={s} />)}</div>
+        {emailFree ? (
+          <div class="mx-auto w-full max-w-xs md:order-first md:max-w-none"><StoryCard story={emailFree} /></div>
+        ) : (
+          <div class="mx-auto md:order-first"><RCHost pose="laughing" size="lg" /></div>
+        )}
       </div>
     </section>
   )}

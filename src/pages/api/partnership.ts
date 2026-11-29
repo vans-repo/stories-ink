@@ -6,6 +6,7 @@ import { sendMail } from '../../lib/server/resend';
 import { appendRow } from '../../lib/server/sheets';
 import { partnershipAck, partnershipTeam, type Row } from '../../lib/server/emails';
 import { env } from '../../lib/server/env';
+import { site } from '../../config/site';
 
 export const prerender = false;
 
@@ -47,6 +48,6 @@ export const POST: APIRoute = async ({ request }) => {
     console.error('[partnership] enquiry could not be delivered anywhere', ref);
     return respond(request, { ok: false, message: "Sorry, your message didn't go through on our side. Please try again in a little while, or reach us by email." }, 503);
   }
-  await sendMail({ to: v.email, ...partnershipAck(v.name, ref, rows) });
+  await sendMail({ to: v.email, replyTo: [site.contactEmail, site.altEmail].filter((e): e is string => Boolean(e)), ...partnershipAck(v.name, ref, rows) });
   return respond(request, { ok: true, ref, message: 'Thank you. Your message has reached us.' }, 200, '/partnerships/thanks');
 };

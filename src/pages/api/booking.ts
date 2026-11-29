@@ -7,6 +7,7 @@ import { sendMail } from '../../lib/server/resend';
 import { appendRow } from '../../lib/server/sheets';
 import { bookingAck, bookingTeam, type Row } from '../../lib/server/emails';
 import { env } from '../../lib/server/env';
+import { site } from '../../config/site';
 
 export const prerender = false;
 
@@ -65,6 +66,6 @@ export const POST: APIRoute = async ({ request }) => {
     return respond(request, { ok: false, message: "Sorry, your enquiry didn't go through on our side. Please try again in a little while, or reach us on WhatsApp or email." }, 503);
   }
 
-  await sendMail({ to: v.email, ...bookingAck(v.name, ref, rows) });
+  await sendMail({ to: v.email, replyTo: [site.contactEmail, site.altEmail].filter((e): e is string => Boolean(e)), ...bookingAck(v.name, ref, rows) });
   return respond(request, { ok: true, ref, message: 'Thank you. Your enquiry has reached us.' }, 200, '/live/book/thanks');
 };

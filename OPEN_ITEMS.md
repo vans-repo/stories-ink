@@ -5,6 +5,13 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 **Launch gate:** no unverified price, offer detail, testimonial or synopsis goes live.
 
 ## Catalogue → `src/content/stories/*.json`
+- [x] Selar store: selar.com/storiesinkbooks
+- [x] Ebi and Tòbí: English + French editions live on Selar at ₦5,000 / $5 (other languages show "Coming soon")
+- [x] Free offer is now **Story Time** (selar.com/storytimeguide, ₦0), replacing Lami. Shown on For Families and in the FAQ.
+- [ ] **What is Story Time?** (a story, a guide for parents…?) A one-line description, its age band and a cover would let it appear properly in the library
+- [ ] Lami: not currently free or on sale, so it shows "Coming soon". Confirm that's right, or unpublish it
+- [ ] The Festival of Many Hands: deactivated on Selar, so it shows "Coming soon" (awaiting the 14-spread republish)
+- [ ] **Covers** for Ebi and Tòbí (not in the Drive's E-books folder). The Lami cover in the Drive is the pre-rewrite edition, so it isn't used
 - [ ] Which titles and editions are live on Selar, with each edition's **Selar URL**
 - [ ] Prices per edition in **₦ and $** (Festival's ₦3,500 without audio is recorded but not verified, so it is not on the site)
 - [ ] Owner-approved **synopsis** and **description** for each of the six launch titles
@@ -29,7 +36,7 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - [ ] Story Project capacity (it shows "Let's talk" until confirmed)
 
 ## People & R.C → `src/components/RCHost.astro`, `/our-story`
-- [ ] **R.C photo set**: welcoming, pointing, reading, laughing, hands clasped, ideally on a plain background for cut-outs
+- [x] **R.C photos**: three shots from the Drive's "RC model shots" folder are in use (welcoming, hand on chest, laughing). Cut-outs on a plain background, plus pointing/reading poses, would still help
 - [ ] *Letter of the Day with R.C* YouTube links (→ `src/content/videos/`)
 - [ ] R.C's capacities per facet (host, guide, Studios narrator, Live MC…). **On hold.**
 - [ ] R.C's full name, voice, catchphrases and backstory. **Pending.**

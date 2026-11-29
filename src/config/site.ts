@@ -15,10 +15,14 @@ export const site = {
   legalUpdated: '29 November 2026',
 
   contactEmail: 'wearestoriesinc@gmail.com' as string | null,
+  /** Second inbox people can also reply to (used as an extra Reply-To on acknowledgement emails). */
+  altEmail: 'wearestoriesink@gmail.com' as string | null,
   /** International format, digits only, e.g. "234XXXXXXXXXX". Verified business number only. */
   whatsappNumber: '2348058517362' as string | null,
   whatsappChannelUrl: null as string | null, // [C]
-  selarStoreUrl: null as string | null, // [C]
+  selarStoreUrl: 'https://selar.com/storiesinkbooks' as string | null,
+  /** Free item in the Selar shop (₦0). Replaced Lami as the free offer. */
+  freeOffer: { title: 'Story Time', url: 'https://selar.com/storytimeguide' } as { title: string; url: string } | null,
   social: {
     instagram: 'https://www.instagram.com/wearestoriesink/' as string | null,
     youtube: 'https://www.youtube.com/@storiesink' as string | null,

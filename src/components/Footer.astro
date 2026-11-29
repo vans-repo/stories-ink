@@ -3,6 +3,7 @@ import Logo from './Logo.astro';
 import { site, footerNav, whatsappLink } from '../config/site';
 const wa = whatsappLink('Hello Stories Ink!');
 const channels = [
+  { label: 'Shop on Selar', href: site.selarStoreUrl },
   { label: 'Instagram', href: site.social.instagram },
   { label: 'YouTube', href: site.social.youtube },
   { label: 'WhatsApp', href: site.whatsappChannelUrl ?? wa },

@@ -10,13 +10,13 @@
   "editions": [
     {
       "language": "en",
-      "selarUrl": null,
+      "selarUrl": "https://selar.com/16ns9551uo",
       "price": {
-        "NGN": null,
-        "USD": null
+        "NGN": 5000,
+        "USD": 5
       },
       "isFree": false,
-      "available": false
+      "available": true
     },
     {
       "language": "yo",
@@ -50,13 +50,13 @@
     },
     {
       "language": "fr",
-      "selarUrl": null,
+      "selarUrl": "https://selar.com/n179626t77",
       "price": {
-        "NGN": null,
-        "USD": null
+        "NGN": 5000,
+        "USD": 5
       },
       "isFree": false,
-      "available": false
+      "available": true
     },
     {
       "language": "ar",
@@ -82,5 +82,6 @@
   "access": "buy",
   "synopsis": null,
   "description": null,
-  "published": true
+  "published": true,
+  "featured": true
 }

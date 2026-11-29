@@ -15,6 +15,8 @@ Until a service is connected, its form says so honestly. A booking or partnershi
 
 ## 1. Kit
 
+> **Update (29 Nov 2026):** the free offer is now **Story Time**, free (₦0) in the Selar shop, replacing the email-gated *Lami*. The website links straight to Selar for it, so for now you only need the **Newsletter** form, sequence and automation below. The free-story form and sequence are kept for a future email-gated story; skip them for now.
+
 ### Settings
 1. **API key:** Kit → Settings → Developer → *Add a new key* (v4). Copy it to `KIT_API_KEY`.
 2. **Create two forms** (Grow → Landing Pages & Forms → *Create new* → Form, any style). The site uses its own form, so Kit's design never shows; Kit only needs the form as a container.
@@ -32,7 +34,7 @@ Until a service is connected, its form says so honestly. A booking or partnershi
 7. Sender details (Settings → Email): from name **Stories Ink**, a reply-to address you read, and your business address for the footer.
 8. **Test it yourself** once deployed: sign up on `/families` with your own email. Email 1 should arrive within a few minutes. If it doesn't, check the automation is Live and the form ID is right.
 
-### Copy: `Free story welcome` sequence (draft for owner approval)
+### Copy: `Free story welcome` sequence (not needed while the free offer is Story Time on Selar; kept for later)
 
 **Email 1: send immediately**
 
@@ -100,7 +102,7 @@ Until a service is connected, its form says so honestly. A booking or partnershi
 >
 > Thank you for signing up. Every so often we'll send you new stories, read-alongs and the odd chant to try at home. Nothing more, and you can unsubscribe at any time.
 >
-> If you'd like to start now, there's a free story waiting for you: **[Get Lami and the Whispering Book →]** *(site /families#free-story)*
+> If you'd like to start now, there's something free waiting for you in our shop: **[Get Story Time free →]** *(selar.com/storytimeguide)*
 >
 > The Stories Ink family
 
