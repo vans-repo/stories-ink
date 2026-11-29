@@ -8,10 +8,10 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - [x] Selar store: selar.com/storiesinkbooks
 - [x] Ebi and Tòbí: English + French editions live on Selar at ₦5,000 / $5 (other languages show "Coming soon")
 - [x] Free offer is now **Story Time** (selar.com/storytimeguide, ₦0), replacing Lami. Shown on For Families and in the FAQ.
-- [ ] **What is Story Time?** (a story, a guide for parents…?) A one-line description, its age band and a cover would let it appear properly in the library
-- [ ] Lami: not currently free or on sale, so it shows "Coming soon". Confirm that's right, or unpublish it
+- [x] Story Time is a **guide for parents** (not a story), so it isn't in the library; it's offered on For Families and in the FAQ
+- [x] Lami: hidden from the site (`published: false`) until it returns
 - [ ] The Festival of Many Hands: deactivated on Selar, so it shows "Coming soon" (awaiting the 14-spread republish)
-- [ ] **Covers** for Ebi and Tòbí (not in the Drive's E-books folder). The Lami cover in the Drive is the pre-rewrite edition, so it isn't used
+- [ ] **Covers** for Ebi and Tòbí (owner sending from a Claude chat). The Lami cover in the Drive is the pre-rewrite edition, so it isn't used
 - [ ] Which titles and editions are live on Selar, with each edition's **Selar URL**
 - [ ] Prices per edition in **₦ and $** (Festival's ₦3,500 without audio is recorded but not verified, so it is not on the site)
 - [ ] Owner-approved **synopsis** and **description** for each of the six launch titles

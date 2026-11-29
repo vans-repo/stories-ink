@@ -21,7 +21,7 @@ export const site = {
   whatsappNumber: '2348058517362' as string | null,
   whatsappChannelUrl: null as string | null, // [C]
   selarStoreUrl: 'https://selar.com/storiesinkbooks' as string | null,
-  /** Free item in the Selar shop (₦0). Replaced Lami as the free offer. */
+  /** Free guide for parents in the Selar shop (₦0). Replaced Lami as the free offer. */
   freeOffer: { title: 'Story Time', url: 'https://selar.com/storytimeguide' } as { title: string; url: string } | null,
   social: {
     instagram: 'https://www.instagram.com/wearestoriesink/' as string | null,
