@@ -10,6 +10,8 @@ export const site = {
     'Stories your child will want to return to — stories that make them feel, sing, respond, and belong.',
   pillars: ['Gather', 'Feel', 'Participate', 'Return', 'Belong'] as const,
   founder: 'Ahide Adum',
+  /** R.C's full name (confirmed 29 Nov 2026). House style is still "R.C". */
+  rcFullName: 'Wishimilli Rajastanlatu Cyprian Orrevetanege',
   /** Flip to true once Privacy, Terms and Digital purchases have been reviewed (NDPA 2023). Hides the draft notice. */
   legalReviewed: false,
   legalUpdated: '29 November 2026',
