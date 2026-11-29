@@ -31,6 +31,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    {import.meta.env.PROD && (
+      <>
+        {/* Vercel Web Analytics (enable it in the Vercel dashboard). Cookie-free. */}
+        <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+        <script is:inline defer src="/_vercel/insights/script.js"></script>
+      </>
+    )}
   </head>
   <body class="flex min-h-dvh flex-col">
     <Header />
@@ -38,5 +45,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/track';
+      import '../scripts/forms';
+    </script>
   </body>
 </html>

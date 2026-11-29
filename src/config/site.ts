@@ -20,11 +20,7 @@ export const site = {
     instagram: null as string | null, // [C] @wearestoriesink to be verified
     youtube: null as string | null, // [C]
   },
-  emailProvider: {
-    name: null as 'brevo' | 'mailerlite' | null, // [C] owner to choose
-    newsletterFormId: null as string | null,
-    freeStoryFormId: null as string | null,
-  },
+  // Email list: Kit. API key and form IDs are server-side env vars (see .env.example).
 } as const;
 
 /** Header navigation. The booking CTA is rendered separately as a button. */

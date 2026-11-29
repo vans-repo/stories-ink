@@ -1,0 +1,28 @@
+---
+/** Email sign-up to Kit via /api/subscribe. Email + optional first name only, never anything about a child. */
+import FormShell from './FormShell.astro';
+import Field from './Field.astro';
+interface Props {
+  list: 'newsletter' | 'free-story';
+  id: string;
+  submitLabel?: string;
+}
+const { list, id, submitLabel = list === 'free-story' ? 'Send me the story' : 'Sign up' } = Astro.props;
+---
+<FormShell action="/api/subscribe" id={id} submitLabel={submitLabel} successTitle={list === 'free-story' ? 'Check your inbox.' : 'Thank you.'}>
+  <input type="hidden" name="list" value={list} />
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Field name="firstName" label="Your first name" autocomplete="given-name" maxlength={60} id={`${id}-first`} />
+    <Field name="email" label="Your email" type="email" required autocomplete="email" maxlength={200} id={`${id}-email`} />
+  </div>
+  <div>
+    <label class="flex items-start gap-3 text-sm">
+      <input type="checkbox" name="consent" value="yes" required class="mt-1 size-4 accent-palm" />
+      <span>
+        Yes, send me {list === 'free-story' ? 'the free story and ' : ''}stories and news from Stories Ink by email.
+        I can unsubscribe at any time. See our <a href="/privacy" class="underline underline-offset-2">privacy policy</a>.
+      </span>
+    </label>
+    <p data-error-for="consent" class="mt-1 hidden text-sm font-medium text-laterite-deeper"></p>
+  </div>
+</FormShell>

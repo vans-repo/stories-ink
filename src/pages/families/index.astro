@@ -1,11 +1,12 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import StoryCard from '../components/StoryCard.astro';
-import RCHost from '../components/RCHost.astro';
-import SignupBlock from '../components/SignupBlock.astro';
-import FaqList from '../components/FaqList.astro';
-import { site } from '../config/site';
-import { getStories, isFreeStory } from '../lib/stories';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import RCHost from '../../components/RCHost.astro';
+import SignupBlock from '../../components/SignupBlock.astro';
+import FaqList from '../../components/FaqList.astro';
+import SignupForm from '../../components/SignupForm.astro';
+import { site } from '../../config/site';
+import { getStories, isFreeStory } from '../../lib/stories';
 
 const stories = await getStories();
 const free = stories.filter(isFreeStory);
@@ -37,8 +38,7 @@ const emailFree = free.find((s) => s.data.access === 'free-email');
                 <li>✓ We never ask for your child's name or age.</li>
                 <li>✓ You can unsubscribe from our emails at any time.</li>
               </ul>
-              {/* The email form is wired to the email provider in Phase 3.  */}
-              <p class="mt-6 font-medium text-palm">The free download opens very soon.</p>
+              <div class="mt-8"><SignupForm list="free-story" id="free-story-form" /></div>
             </>
           )}
         </div>

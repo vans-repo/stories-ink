@@ -1,0 +1,13 @@
+---
+// Landing page for form posts made without JavaScript.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RCHost from '../components/RCHost.astro';
+---
+<BaseLayout title="Something went wrong" noindex>
+  <section class="container-si max-w-2xl py-20">
+    <RCHost pose="hands-clasped" size="md" />
+    <h1 class="mt-8 text-4xl">Sorry, that didn't go through.</h1>
+    <p class="mt-4 text-lg text-ink-soft">Some details may need another look, or something went wrong on our side. Please go back and try again, or get in touch another way.</p>
+    <a href="/contact" class="btn-primary mt-8">Contact us</a>
+  </section>
+</BaseLayout>

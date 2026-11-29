@@ -1,0 +1,52 @@
+---
+/** Labelled form control with hint and an error slot filled by scripts/forms.ts. */
+interface Option { value: string; label: string }
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'date' | 'textarea' | 'select' | 'checkboxes' | 'radios';
+  required?: boolean;
+  hint?: string;
+  options?: readonly (string | Option)[];
+  autocomplete?: string;
+  placeholder?: string;
+  maxlength?: number;
+  id?: string;
+}
+const { name, label, type = 'text', required = false, hint, options = [], autocomplete, placeholder, maxlength, id: idProp } = Astro.props;
+const id = idProp ?? `f-${name}`;
+const opts = options.map((o) => (typeof o === 'string' ? { value: o, label: o } : o));
+const describedBy = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
+const control = 'mt-1 block w-full min-h-11 rounded-xl border border-ink/20 bg-paper px-4 py-2.5 text-base aria-[invalid=true]:border-laterite-dark';
+---
+{type === 'checkboxes' || type === 'radios' ? (
+  <fieldset aria-describedby={describedBy}>
+    <legend class="text-sm font-semibold">{label}{required ? ' *' : <span class="font-normal text-ink-soft"> (optional)</span>}</legend>
+    {hint && <p id={`${id}-hint`} class="text-sm text-ink-soft">{hint}</p>}
+    <div class="mt-2 flex flex-wrap gap-2">
+      {opts.map((o, i) => (
+        <label class="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-ink/15 bg-paper px-4 has-[:checked]:border-palm has-[:checked]:bg-palm/10">
+          <input type={type === 'checkboxes' ? 'checkbox' : 'radio'} name={name} value={o.value} required={type === 'radios' && required && i === 0} class="accent-palm" />
+          <span class="text-sm">{o.label}</span>
+        </label>
+      ))}
+    </div>
+    <p id={`${id}-error`} data-error-for={name} class="mt-1 hidden text-sm font-medium text-laterite-deeper"></p>
+  </fieldset>
+) : (
+  <div>
+    <label for={id} class="text-sm font-semibold">{label}{required ? ' *' : <span class="font-normal text-ink-soft"> (optional)</span>}</label>
+    {hint && <p id={`${id}-hint`} class="text-sm text-ink-soft">{hint}</p>}
+    {type === 'textarea' ? (
+      <textarea id={id} name={name} rows="5" required={required} maxlength={maxlength} placeholder={placeholder} aria-describedby={describedBy} class={control}></textarea>
+    ) : type === 'select' ? (
+      <select id={id} name={name} required={required} aria-describedby={describedBy} class={control}>
+        <option value="">Choose…</option>
+        {opts.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    ) : (
+      <input id={id} name={name} type={type} required={required} autocomplete={autocomplete} placeholder={placeholder} maxlength={maxlength} aria-describedby={describedBy} class={control} />
+    )}
+    <p id={`${id}-error`} data-error-for={name} class="mt-1 hidden text-sm font-medium text-laterite-deeper"></p>
+  </div>
+)}

@@ -1,0 +1,32 @@
+---
+/**
+ * Wraps a form: hidden honeypot, Turnstile, a status line and the success
+ * panel shown in place of the form after a successful submit (JS path).
+ * Without JS the form posts normally and the API redirects to a thank-you page.
+ */
+import Turnstile from './Turnstile.astro';
+interface Props {
+  action: string;
+  id?: string;
+  submitLabel: string;
+  successTitle: string;
+  class?: string;
+}
+const { action, id = 'form', submitLabel, successTitle, class: className = '' } = Astro.props;
+---
+<div id={id} class:list={['scroll-mt-24', className]}>
+  <form method="post" action={action} novalidate data-ajax data-form={id} class="relative space-y-5">
+    <slot />
+    <div class="absolute -left-[9999px]" aria-hidden="true">
+      <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <Turnstile />
+    <p data-status role="alert" class="hidden rounded-soft bg-laterite/10 px-4 py-3 text-sm font-medium text-laterite-deeper"></p>
+    <button type="submit" class="btn-primary w-full sm:w-auto" data-label={submitLabel}>{submitLabel}</button>
+  </form>
+  <div data-success hidden tabindex="-1" class="rounded-soft bg-palm/10 p-6 outline-none">
+    <h3 class="text-2xl text-palm-dark">{successTitle}</h3>
+    <p data-success-message class="mt-2 text-ink"></p>
+    <slot name="after-success" />
+  </div>
+</div>

@@ -55,6 +55,14 @@ Add `src/content/stories/<slug>.json`. The slug becomes `/stories/<slug>`. Requi
 - Mobile-first. Homepage under 1 MB on first load (162 KB at Phase 1). Ship no client JS unless needed; no carousels, no autoplay with sound, simple fades only.
 - Lite YouTube embeds (thumbnail first).
 
+## Forms (Phase 3)
+- Pages are static; only `src/pages/api/*` run as Vercel functions (`prerender = false`).
+- `/api/booking` and `/api/partnership` → Turnstile check → Google Sheet row + team email (Resend) → visitor acknowledgement. An enquiry is only reported as received if it reached the Sheet **or** the team inbox; otherwise the visitor gets an honest error.
+- `/api/subscribe` → Kit (v4 API: upsert subscriber, add to form). Kit automations start the welcome sequences.
+- Service code lives in `src/lib/server/`; every secret comes from env vars (`.env.example`). Never put a key in code.
+- Forms ask adults for the minimum. Never add a field for a child's name, age or photo.
+- Setup steps and email copy: `docs/PHASE3_SETUP.md`.
+
 ## Privacy & children
 No accounts, no data collected from children. Forms never ask for a child's name or age. Legal pages need review against the Nigeria Data Protection Act 2023 before launch.
 

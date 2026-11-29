@@ -42,12 +42,17 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - [ ] Contact email address
 - [ ] Instagram URL (verify @wearestoriesink) and YouTube channel URL
 - [ ] Selar store URL
-- [ ] Choose the email provider: **Brevo** or **MailerLite**
+- [x] Email provider: **Kit** (existing account). Setup steps and copy are in `docs/PHASE3_SETUP.md`
 - [ ] Domain (storiesink.\*) and email routing → set `SITE_URL` in Vercel
 
 ## Accounts needed for later phases
 - [x] Vercel project connected to the GitHub repo (Phase 1 deploy)
-- [ ] Resend (transactional email), Cloudflare Turnstile (spam), Google Sheet + service account for the enquiry log (Phase 3)
+- [ ] **Kit:** API key, two forms, two sequences, two automations (`docs/PHASE3_SETUP.md` §1)
+- [ ] **Resend:** verified domain, API key, from address, team email (§2). Needs the domain decided first.
+- [ ] **Cloudflare Turnstile:** site key + secret key (§3)
+- [ ] **Google Sheet** + service account (§4)
+- [ ] Enable **Vercel Analytics** (§5)
+- [ ] Lami PDF hosted at a stable link for Kit Email 1
 
 ## Draft copy written in Phase 2 [P]: owner to approve or rewrite
 - **Our Story:** the opening origin lines (a holding paragraph until the founder story is approved), "What we're building" (3 items) and "What we believe" (5 beliefs) → `src/pages/our-story.astro`
@@ -57,7 +62,15 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - **Partnerships:** "What we bring" and "Who we work with" → `src/pages/partnerships.astro`
 - **R.C's pick:** no book has an `rcPick` line yet. Add one per book once R.C's voice is settled.
 
+## Draft copy written in Phase 3 [P]: owner to approve
+- Kit emails: free-story welcome sequence (3 emails) and newsletter welcome (1 email) → `docs/PHASE3_SETUP.md`
+- Resend emails: booking and partnership acknowledgements and team notifications → `src/lib/server/emails.ts`
+- Form labels, the "isn't booked yet" lines and the thank-you pages
+- **Reply timeframe:** the acknowledgement emails promise a reply but no timeframe. Add one (e.g. "within two working days")?
+
 ## Decisions made during the build (for the owner to see)
+- **Email consent:** sign-ups go to Kit as confirmed subscribers after ticking an explicit consent box (no "confirm your email" step), the same way Kit's own WordPress plugin works. The free story arrives as the first email of the welcome sequence. Revisit with the NDPA legal review in Phase 4.
+- **No-JavaScript fallback:** every form still works without JavaScript, landing on a static thank-you page.
 - **Button colour:** Paper text on brand Laterite (#B85C38) is 4.22:1, just under the WCAG AA minimum of 4.5:1. Buttons use a deeper Laterite (#9A4A2B, 5.76:1). Brand Laterite stays for large type and accents.
 - **Astro 5.18** is pinned (stable, well-known API). An upgrade to Astro 7 can happen later as its own task.
 - `robots.txt` blocks all crawlers until launch (Phase 5 swaps it).
