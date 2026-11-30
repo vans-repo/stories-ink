@@ -46,25 +46,25 @@ const ways = [
   {/* 2. What is Stories Ink  */}
   <section class="border-y border-calabash py-16 sm:py-20">
     <div class="container-si max-w-3xl">
-      <h2 class="text-3xl sm:text-4xl">A house built around the telling.</h2>
+      <h2 class="text-3xl sm:text-4xl">A house built around the telling</h2>
       <p class="mt-5 text-lg text-ink-soft">
         Stories Ink is a family-built, participatory storytelling house. Our stories are written to be read aloud,
         heard, sung back and lived together, because a story is better when children are part of it.
       </p>
-      <p class="mt-6 font-serif text-2xl italic leading-snug text-laterite-dark">{site.promise}</p>
-      <p class="mt-6 text-sm font-semibold uppercase tracking-widest text-palm">{site.pillars.join(' · ')}</p>
+      <p class="mt-6 font-serif text-2xl leading-snug text-laterite-dark">{site.promise}</p>
+      <p class="mt-6 text-sm font-medium text-palm">{site.pillars.join(' · ')}</p>
     </div>
   </section>
 
   {/* 3. Featured story  */}
   {featured && (
-    <section class="bg-calabash py-16 sm:py-20">
-      <div class="container-si grid items-center gap-10 md:grid-cols-[minmax(0,340px)_1fr]">
+    <section class="bg-calabash py-12 sm:py-16">
+      <div class="container-si grid items-center gap-10 md:grid-cols-[minmax(0,280px)_1fr]">
         <a href={`/stories/${featured.id}`} class="mx-auto block w-full max-w-xs md:max-w-none" tabindex="-1" aria-hidden="true">
           <StoryCover story={featured} size="hero" />
         </a>
         <div>
-          <p class="text-sm font-semibold uppercase tracking-wider text-palm">
+          <p class="text-sm font-medium text-palm">
             {isFreeStory(featured) ? 'A free story to start with' : 'Featured story'} · {ageLabel(featured.data.ageBand)}
           </p>
           <h2 class="mt-2 text-3xl sm:text-4xl">{featured.data.title}</h2>
@@ -91,7 +91,7 @@ const ways = [
     <section class="py-16 sm:py-20">
       <div class="container-si grid items-center gap-10 md:grid-cols-[1fr_1.4fr]">
         <div>
-          <h2 class="text-3xl sm:text-4xl">Storytelling in action.</h2>
+          <h2 class="text-3xl sm:text-4xl">Storytelling in action</h2>
           <p class="mt-4 text-lg text-ink-soft">See how a story moves when children are invited in.</p>
         </div>
         <LiteYouTube id={demo.data.youtubeId} title={demo.data.title} />
@@ -102,11 +102,11 @@ const ways = [
   {/* 5. Many ways into a story  */}
   <section class="py-16 sm:py-20">
     <div class="container-si">
-      <h2 class="text-3xl sm:text-4xl">Many ways into a story.</h2>
-      <ul class:list={['mt-10 grid gap-4 sm:grid-cols-2', ways.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
+      <h2 class="text-3xl sm:text-4xl">Many ways into a story</h2>
+      <ul class:list={['mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2', ways.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
         {ways.map((w) => (
-          <li class="relative flex flex-col rounded-soft border border-calabash bg-paper p-6 hover:border-laterite">
-            <h3 class="text-xl"><a href={w.href} class="after:absolute after:inset-0">{w.title}</a></h3>
+          <li class="group relative border-t border-ink/15 pt-5">
+            <h3 class="text-xl"><a href={w.href} class="after:absolute after:inset-0 group-hover:text-laterite-dark">{w.title}</a></h3>
             <p class="mt-2 text-ink-soft">{w.text}</p>
           </li>
         ))}
@@ -119,8 +119,8 @@ const ways = [
     <div class="container-si grid items-center gap-10 md:grid-cols-[auto_1fr]">
       <RCHost pose="laughing" size="lg" />
       <div class="max-w-xl">
-        <p class="text-sm font-semibold uppercase tracking-wider text-rc-yellow">Meet R.C</p>
-        <h2 class="mt-2 text-3xl sm:text-4xl">The face of Stories Ink.</h2>
+        <p class="text-sm font-medium text-rc-yellow">Meet R.C</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl">The face of Stories Ink</h2>
         <p class="mt-4 text-lg text-paper/85">
           Warm, curious, a little opinionated and gently comic, R.C is the friendly presence you'll find across
           Stories Ink: in the studio, at live storytelling, and pointing you to a good book. He hosts

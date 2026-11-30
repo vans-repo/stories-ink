@@ -8,18 +8,16 @@
  * - Describe only documented traits: warm, curious, opinionated, gently comic; ankara shirt.
  * - R.C never appears inside story text. He may introduce or recommend a book.
  *
- * Photos come from the "RC model shots" folder in the Stories Ink Drive, with the
- * backdrop removed and a warm colour grade (src/assets/rc/*-cutout.png for full
- * body, *-head.png for head-and-shoulders). R.C "pops out" of a Laterite frame:
- * his hat breaks over the top edge. To add a pose, add both crops and map them below.
+ * Large: photos from the "RC model shots" Drive folder, backdrop removed and
+ * colour-graded warm (src/assets/rc/*-cutout.png). Small/medium: the owner's
+ * cartoon headshot, the site's small R.C mark. R.C "pops out" of a Laterite
+ * frame: his hat breaks over the top edge.
  */
 import { Picture } from 'astro:assets';
 import welcomingFull from '../assets/rc/rc-welcoming-cutout.png';
-import welcomingHead from '../assets/rc/rc-welcoming-head.png';
 import chestFull from '../assets/rc/rc-hand-on-chest-cutout.png';
-import chestHead from '../assets/rc/rc-hand-on-chest-head.png';
 import laughingFull from '../assets/rc/rc-laughing-cutout.png';
-import laughingHead from '../assets/rc/rc-laughing-head.png';
+import cartoonHead from '../assets/rc/rc-cartoon-head.png';
 
 interface Props {
   pose?: 'welcoming' | 'pointing' | 'reading' | 'laughing' | 'hands-clasped';
@@ -33,21 +31,19 @@ interface Props {
 }
 const { pose = 'welcoming', message, size = 'md', layout = 'row', eager = false, class: className = '' } = Astro.props;
 
-type Shot = { full: ImageMetadata; head: ImageMetadata };
-const welcoming: Shot = { full: welcomingFull, head: welcomingHead };
-const chest: Shot = { full: chestFull, head: chestHead };
-const laughing: Shot = { full: laughingFull, head: laughingHead };
-const poses: Record<NonNullable<Props['pose']>, Shot> = {
+const welcoming = welcomingFull;
+const chest = chestFull;
+const laughing = laughingFull;
+const poses: Record<NonNullable<Props['pose']>, ImageMetadata> = {
   welcoming,
   pointing: welcoming,
   reading: chest,
   laughing,
   'hands-clasped': chest,
 };
-const shot = poses[pose];
 const big = size === 'lg';
-const img = big ? shot.full : shot.head;
-const alt = 'R.C, the Stories Ink puppet, in a hat, glasses and a green ankara shirt';
+const img = big ? poses[pose] : cartoonHead;
+const alt = big ? 'R.C, the Stories Ink puppet, in a hat, glasses and a green ankara shirt' : 'R.C, drawn as a cartoon, in his hat and glasses';
 
 // Box: the frame sits at the bottom; the space above it is where R.C's hat pops out.
 const box = { sm: 'w-14 aspect-[4/5]', md: 'w-24 aspect-[4/5]', lg: 'w-52 sm:w-72 aspect-[3/4]' }[size];
@@ -67,7 +63,8 @@ const sizes = big ? '(min-width: 640px) 288px, 208px' : size === 'md' ? '96px' :
       class:list={['rc-frame absolute inset-x-0 bottom-0 border-paper', frame]}
       aria-hidden="true"
     ></div>
-    <div class:list={['absolute overflow-hidden', clip]}>
+    {/* The cartoon head stands whole on its circle; photos are clipped to the frame's bottom and sides. */}
+    <div class:list={['absolute', big ? ['overflow-hidden', clip] : 'inset-0']}>
       <Picture
         src={img}
         alt={alt}

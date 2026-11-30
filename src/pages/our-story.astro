@@ -5,11 +5,11 @@ import { site, bookingCta } from '../config/site';
 
 // [P] Draft beliefs, aligned to the brand's creative principles. Owner to approve.
 const beliefs = [
-  { title: 'Children belong inside the story.', text: 'A story should invite them to answer, sing, clap and imagine, not just sit and watch.' },
-  { title: 'Feeling comes before the lesson.', text: 'Children discover what a story means through what its characters live through. We never lecture.' },
-  { title: 'Warmth over noise.', text: 'Thoughtful pacing and room to imagine matter more than flashing lights.' },
-  { title: 'Culture is the story, not the decoration.', text: 'Nigerian names, places, languages and oral traditions are where our stories come from.' },
-  { title: 'A good story is worth returning to.', text: 'We make stories families read again, chant again and carry with them.' },
+  { title: 'Children belong inside the story', text: 'A story should invite them to answer, sing, clap and imagine, not just sit and watch.' },
+  { title: 'Feeling comes before the lesson', text: 'Children discover what a story means through what its characters live through. We never lecture.' },
+  { title: 'Warmth over noise', text: 'Thoughtful pacing and room to imagine matter more than flashing lights.' },
+  { title: 'Culture is the story, not the decoration', text: 'Nigerian names, places, languages and oral traditions are where our stories come from.' },
+  { title: 'A good story is worth returning to', text: 'We make stories families read again, chant again and carry with them.' },
 ];
 const building = [
   { title: 'Family-built', text: 'Made by a family, for families, and for the schools and communities around them.' },
@@ -19,8 +19,8 @@ const building = [
 ---
 <BaseLayout title="Our Story" description={`How Stories Ink, the family-built participatory storytelling house founded by ${site.founder}, began, and what we believe.`}>
   <section class="container-si py-14 sm:py-20">
-    <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-palm">Our Story</p>
-    <h1 class="max-w-3xl text-4xl leading-tight sm:text-6xl">It began with a feeling.</h1>
+    <p class="mb-3 text-sm font-medium text-palm">Our Story</p>
+    <h1 class="max-w-3xl text-4xl leading-tight sm:text-6xl">It began with a feeling</h1>
     <div class="mt-8 max-w-2xl space-y-5 font-serif text-xl leading-relaxed text-ink-soft">
       {/* [C] Origin story: Claude drafts from the brand narrative, owner approves the wording.  */}
       <p>
@@ -67,7 +67,7 @@ const building = [
       <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3 font-serif text-3xl sm:text-4xl">
         {site.pillars.map((p) => <li>{p}</li>)}
       </ul>
-      <p class="mx-auto mt-8 max-w-2xl font-serif text-xl italic text-paper/90">{site.promise}</p>
+      <p class="mx-auto mt-8 max-w-2xl font-serif text-xl text-paper/90">{site.promise}</p>
     </div>
   </section>
 

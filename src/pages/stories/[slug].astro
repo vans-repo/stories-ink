@@ -65,7 +65,7 @@ const crumbs = breadcrumbLd(base, [{ name: 'Stories', path: '/stories' }, { name
       <StoryCover story={story} size="hero" eager />
     </div>
     <div>
-      <p class="flex flex-wrap gap-x-3 text-sm font-semibold uppercase tracking-wider text-palm">
+      <p class="flex flex-wrap gap-x-3 text-sm font-medium text-palm">
         <span>{ageLabel(data.ageBand)}</span>
         {data.season === 'christmas' && <span class="text-laterite-dark">Christmas</span>}
         {free && <span class="rounded-full bg-rc-yellow px-2 text-ink">Free</span>}

@@ -15,8 +15,8 @@ const who = ['Schools & libraries', 'Literacy & children’s organisations', 'Co
 <BaseLayout title="Partnerships" description="Partner with Stories Ink on storytelling for children: schools, libraries, literacy organisations, community programmes and CSR.">
   <section class="container-si grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[1.3fr_1fr]">
     <div>
-      <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-palm">Partnerships</p>
-      <h1 class="text-4xl leading-tight sm:text-5xl">Let's create something worth gathering around.</h1>
+      <p class="mb-3 text-sm font-medium text-palm">Partnerships</p>
+      <h1 class="text-4xl leading-tight sm:text-5xl">Let's create something worth gathering around</h1>
       <p class="mt-5 max-w-xl text-lg text-ink-soft">
         We work with organisations who care about children's reading, language, emotional growth and community, and who
         want stories at the heart of that work.
@@ -49,7 +49,7 @@ const who = ['Schools & libraries', 'Literacy & children’s organisations', 'Co
     <div class="container-si max-w-2xl">
       <h2 class="text-3xl">Start a conversation</h2>
       <p class="mt-3 text-ink-soft">Tell us who you are and what you have in mind. We'll be in touch to talk it through.</p>
-      <FormShell action="/api/partnership" id="form" submitLabel="Send message" successTitle="Thank you." class="mt-8">
+      <FormShell action="/api/partnership" id="form" submitLabel="Send message" successTitle="Thank you" class="mt-8">
         <div class="grid gap-5 sm:grid-cols-2">
           <Field name="name" label="Your name" required autocomplete="name" maxlength={120} />
           <Field name="organisation" label="Organisation" required autocomplete="organization" maxlength={160} />

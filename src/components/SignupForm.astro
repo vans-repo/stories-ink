@@ -9,7 +9,7 @@ interface Props {
 }
 const { list, id, submitLabel = list === 'free-story' ? 'Send me the story' : 'Sign up' } = Astro.props;
 ---
-<FormShell action="/api/subscribe" id={id} submitLabel={submitLabel} successTitle={list === 'free-story' ? 'Check your inbox.' : 'Thank you.'}>
+<FormShell action="/api/subscribe" id={id} submitLabel={submitLabel} successTitle={list === 'free-story' ? 'Check your inbox' : 'Thank you'}>
   <input type="hidden" name="list" value={list} />
   <div class="grid gap-4 sm:grid-cols-2">
     <Field name="firstName" label="Your first name" autocomplete="given-name" maxlength={60} id={`${id}-first`} />

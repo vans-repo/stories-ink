@@ -14,7 +14,8 @@ Stack: Astro 5 (static) + TypeScript + Tailwind CSS 4, hosted on Vercel. Content
 - Site settings (contact, WhatsApp, socials, Selar): `src/config/site.ts`. A value of `null` means unconfirmed, and components must hide the link.
 - Shared vocabulary (age bands, ten topics, seven languages, formats): `src/config/vocab.ts`
 - Logo: `src/components/Logo.astro` is a **placeholder**. The final logo (likely with R.C's face) is on hold, and it drops in here only.
-- R.C: `src/components/RCHost.astro`. **Every** R.C appearance goes through this component. Photos live in `src/assets/rc/` (from the Drive folder "Stories Ink › RC model shots"; never use shots that show other people). Pass `eager` for the photo at the top of a page.
+- R.C: `src/components/RCHost.astro`. **Every** R.C appearance goes through this component. Large: photo cut-outs in `src/assets/rc/` (from the Drive folder "Stories Ink › RC model shots"; never use shots that show other people). Small/medium and the favicon: the owner's cartoon headshot (`rc-cartoon-head.png`). Pass `eager` for the R.C at the top of a page.
+- Visual polish (unslop pass, 30 Nov 2026): sentence-case labels (no uppercase tracking), no italic for emphasis, no full stop on one-sentence headings, open hairline lists rather than rows of identical boxes.
 
 ## Adding a book
 Add `src/content/stories/<slug>.json`. The slug becomes `/stories/<slug>`. Required fields: `title`, `ageBand`, `topics`. Rules:

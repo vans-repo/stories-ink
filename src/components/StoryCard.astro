@@ -20,7 +20,7 @@ const formatLabels: Record<string, string> = { ebook: 'E-book', print: 'Print', 
 >
   <StoryCover story={story} />
   <div class="flex flex-1 flex-col gap-2">
-    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-wider text-palm">
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-palm">
       <span>{ageLabel(data.ageBand)}</span>
       {free && <span class="rounded-full bg-rc-yellow px-2 py-0.5 text-ink">Free</span>}
       {data.season === 'christmas' && <span class="text-laterite-dark">Christmas</span>}
