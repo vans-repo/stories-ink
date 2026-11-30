@@ -83,5 +83,7 @@
   "synopsis": null,
   "description": null,
   "published": true,
-  "featured": true
+  "featured": true,
+  "cover": "../../assets/covers/tap-tap-tobis-drum.jpg",
+  "coverAlt": "Cover of Tap Tap, Tòbí's Drum!: Tòbí laughs and plays a small drum in his compound, with a goat, a chicken and a bird joining in."
 }

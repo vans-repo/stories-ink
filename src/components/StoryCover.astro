@@ -12,7 +12,8 @@ const { data } = story;
 const widths = size === 'hero' ? [320, 480, 640] : [240, 360, 480];
 const sizes = size === 'hero' ? '(min-width: 768px) 360px, 80vw' : '(min-width: 1024px) 300px, 45vw';
 ---
-<div class="aspect-[4/5] overflow-hidden rounded-soft shadow-[0_10px_30px_-12px_rgb(28_28_30/0.35)]">
+{/* Real covers vary in shape, so they sit whole on a Calabash "shelf"; placeholders fill the frame. */}
+<div class:list={['aspect-[4/5] overflow-hidden rounded-soft', data.cover ? 'flex items-center justify-center bg-calabash p-[7%]' : 'shadow-[0_10px_30px_-12px_rgb(28_28_30/0.35)]']}>
   {
     data.cover ? (
       <Picture
@@ -23,8 +24,8 @@ const sizes = size === 'hero' ? '(min-width: 768px) 360px, 80vw' : '(min-width: 
         formats={['avif', 'webp']}
         loading={eager ? 'eager' : 'lazy'}
         fetchpriority={eager ? 'high' : undefined}
-        pictureAttributes={{ class: "size-full" }}
-        class="size-full object-cover"
+        pictureAttributes={{ class: "contents" }}
+        class:list={['rounded-[3px] shadow-[0_12px_24px_-10px_rgb(28_28_30/0.55)]', data.cover.width / data.cover.height < 0.8 ? 'h-full w-auto' : 'h-auto w-full']}
       />
     ) : (
       <div

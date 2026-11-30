@@ -83,5 +83,7 @@
   "synopsis": null,
   "description": null,
   "published": true,
-  "featured": false
+  "featured": false,
+  "cover": "../../assets/covers/ebi-and-the-mystery-of-the-missing-cloth.jpg",
+  "coverAlt": "Cover of Ebi and the Mystery of the Missing Cloth: Ebi stands with a measuring stick between tall stacks of ankara cloth in a market, a friend beside him."
 }
