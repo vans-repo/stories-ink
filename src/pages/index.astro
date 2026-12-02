@@ -68,6 +68,7 @@ const ways = [
             {isFreeStory(featured) ? 'A free story to start with' : 'Featured story'} · {ageLabel(featured.data.ageBand)}
           </p>
           <h2 class="mt-2 text-3xl sm:text-4xl">{featured.data.title}</h2>
+          {featured.data.excerpt && <blockquote class="mt-6 max-w-xl whitespace-pre-line border-l-4 border-laterite pl-4 font-read text-xl leading-relaxed text-ink">{featured.data.excerpt}</blockquote>}
           {featured.data.synopsis && <p class="mt-4 max-w-xl text-lg text-ink-soft">{featured.data.synopsis}</p>}
           {featured.data.participation && (
             <p class="bubble mt-6 inline-block text-lg">

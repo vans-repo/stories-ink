@@ -71,6 +71,7 @@ const crumbs = breadcrumbLd(base, [{ name: 'Stories', path: '/stories' }, { name
         {free && <span class="rounded-full bg-rc-yellow px-2 text-ink">Free</span>}
       </p>
       <h1 class="mt-2 text-4xl leading-tight sm:text-5xl">{data.title}</h1>
+      {data.excerpt && <blockquote class="mt-6 max-w-xl whitespace-pre-line border-l-4 border-laterite pl-4 font-read text-xl leading-relaxed text-ink">{data.excerpt}</blockquote>}
       <dl class="mt-6 grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
         <dt class="font-semibold">Topics</dt>
         <dd class="text-ink-soft">{data.topics.map(topicLabel).join(' · ')}</dd>

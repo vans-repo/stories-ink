@@ -33,6 +33,8 @@ const stories = defineCollection({
       /** Owner-approved text only. null = awaiting approval, page shows a neutral placeholder. */
       synopsis: z.string().nullable().default(null),
       description: z.string().nullable().default(null),
+      /** A sentence or three taken word for word from the book, to whet the reader's appetite. Owner-supplied only. */
+      excerpt: z.string().nullable().default(null),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       previewImages: z.array(z.object({ src: image(), alt: z.string() })).default([]),
