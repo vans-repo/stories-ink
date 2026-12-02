@@ -80,10 +80,11 @@
     }
   ],
   "access": "buy",
-  "synopsis": null,
+  "synopsis": "Ebi has come from Yenagoa to spend the long vacation in Ìbàdàn, helping his aunty at her ankara stall in Gbági market. But every evening, cloth goes missing, and the whispers point at Kúnlé, the quiet apprentice. Ebi doesn’t trust gossip. He trusts numbers. Solve six maths checks alongside him (sums, change, ratio and fractions) and crack the case before an innocent boy loses his job.",
   "description": null,
   "published": true,
   "featured": false,
   "cover": "../../assets/covers/ebi-and-the-mystery-of-the-missing-cloth.jpg",
-  "coverAlt": "Cover of Ebi and the Mystery of the Missing Cloth: Ebi stands with a measuring stick between tall stacks of ankara cloth in a market, a friend beside him."
+  "coverAlt": "Cover of Ebi and the Mystery of the Missing Cloth: Ebi stands with a measuring stick between tall stacks of ankara cloth in a market, a friend beside him.",
+  "excerpt": "Mama measured what was left on the rolls, once, then twice. “Thirty,” she said quietly. “Only thirty.” Three yards were missing."
 }

@@ -16,7 +16,8 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - [ ] Prices per edition in **₦ and $** (Festival's ₦3,500 without audio is recorded but not verified, so it is not on the site)
 - [ ] Owner-approved **synopsis** and **description** for each of the six launch titles
 - [ ] Covers and 2–3 preview spreads per title
-- [ ] **Excerpt per title**: a sentence or three taken word for word from each book (the visionary's request, 2 Dec 2026). Goes in the story file's `excerpt` field; shows under the title on the story page and on the home page's featured story. Hidden until supplied.
+- [x] Excerpts + synopses (back-cover blurbs) for Ebi and Tòbí, from the EN PDFs in Drive › E-books (2 Dec 2026)
+- [ ] **Excerpt per title** (remaining books): a sentence or three taken word for word from each book (the visionary's request, 2 Dec 2026). Goes in the story file's `excerpt` field; shows under the title on the story page and on the home page's featured story. Hidden until supplied.
 - [ ] Formats per title (ebook / print / audio / read-along). All six are seeded as `ebook` only.
 - [ ] **Topics per title.** These were assigned as best guesses; please confirm:
   - Lami and the Whispering Book → literacy
