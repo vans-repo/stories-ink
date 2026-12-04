@@ -12,7 +12,7 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - [x] Lami: hidden from the site (`published: false`) until it returns
 - [ ] The Festival of Many Hands: deactivated on Selar, so it shows "Coming soon" (awaiting the 14-spread republish)
 - [x] **Covers** for Ebi and Tòbí: flattened from the owner's mockups (`src/assets/covers/`) The Lami cover in the Drive is the pre-rewrite edition, so it isn't used
-- [ ] Which titles and editions are live on Selar, with each edition's **Selar URL**
+- [ ] Selar URLs for the remaining editions (Ebi and Tòbí EN + FR are done)
 - [ ] Prices per edition in **₦ and $** (Festival's ₦3,500 without audio is recorded but not verified, so it is not on the site)
 - [ ] Owner-approved **synopsis** and **description** for each of the six launch titles
 - [ ] Covers and 2–3 preview spreads per title
@@ -29,7 +29,7 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - [ ] Age bands for the two Christmas titles (seeded as 6–8)
 - [ ] Which languages exist for Lami, Festival and the Christmas titles (seeded as English only; Tòbí and Ebi have all seven)
 - [ ] A chant or call-and-response line to feature for each title (only Festival's "Who has hands?" / "We have hands!" is documented)
-- [ ] Lami's free-story delivery file (PDF) for the email-gated flow
+- [x] ~~Lami's free-story delivery file~~ (not needed: Lami is hidden)
 
 ## Stories Ink Live → `src/content/experiences/*.md`
 - [ ] Approve the draft summaries for Story Celebration and Story Project (Story Gathering uses the scope's corrected line)
@@ -52,18 +52,18 @@ Everything here is **[C] To confirm**. The site builds without these: placeholde
 - [ ] WhatsApp Channel URL (optional)
 - [x] Contact email: wearestoriesinc@gmail.com (**please double-check the spelling: "storiesinc" with a c**)
 - [x] Instagram @wearestoriesink · YouTube @storiesink
-- [ ] Selar store URL
+- [x] Selar store URL
 - [x] Email provider: **Kit** (existing account). Setup steps and copy are in `docs/PHASE3_SETUP.md`
 - [ ] Domain (storiesink.\*) and email routing → set `SITE_URL` in Vercel (until then Vercel's production address is used automatically)
 
 ## Accounts needed for later phases
 - [x] Vercel project connected to the GitHub repo (Phase 1 deploy)
-- [ ] **Kit:** API key, two forms, two sequences, two automations (`docs/PHASE3_SETUP.md` §1)
+- [x] **Kit:** API key + newsletter form (free plan: no sequences or automations)
 - [ ] **Resend:** verified domain, API key, from address, team email (§2). Needs the domain decided first.
-- [ ] **Cloudflare Turnstile:** site key + secret key (§3)
-- [ ] **Google Sheet** + service account (§4)
+- [x] **Cloudflare Turnstile:** site key + secret key
+- [x] **Google Sheet** + service account
 - [x] **Vercel Analytics** enabled (29 Nov 2026)
-- [ ] Lami PDF hosted at a stable link for Kit Email 1
+- [x] ~~Lami PDF for Kit Email 1~~ (not needed: Story Time on Selar replaced Lami)
 
 ## Draft copy written in Phase 2 [P]: owner to approve or rewrite
 - **Our Story:** the opening origin lines (a holding paragraph until the founder story is approved), "What we're building" (3 items) and "What we believe" (5 beliefs) → `src/pages/our-story.astro`

@@ -11,9 +11,9 @@ Work top to bottom. Nothing here needs code unless it says so; ask Claude for an
 - [ ] No testimonial, photo of children or event photo without written consent
 
 ## 2. Services connected (Vercel → Settings → Environment Variables, Production)
-- [ ] Kit: `KIT_API_KEY`, `KIT_NEWSLETTER_FORM_ID` + newsletter sequence and automation live
-- [ ] Turnstile: `PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` (add the real domain to the widget's hostnames)
-- [ ] Google Sheet: `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`; sheet shared with the service account
+- [x] Kit: `KIT_API_KEY`, `KIT_NEWSLETTER_FORM_ID` (free plan, so no welcome sequence)
+- [x] Turnstile keys (add the real domain to the widget's hostnames at launch)
+- [x] Google Sheet keys; sheet shared with the service account
 - [ ] Resend: domain verified, `RESEND_API_KEY`, `EMAIL_FROM`, `TEAM_EMAIL`
 - [x] Vercel Analytics enabled
 - [ ] Redeploy after adding variables
